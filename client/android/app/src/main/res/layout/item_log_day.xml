@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 日志页日期头条目:整宽 softbg 条, 文案由 LogDayFilter.label 生成(今天/昨天/MM-dd 星期) -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/logDayHeader"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/colorSoftbg"
+    android:paddingStart="@dimen/spacing_xs"
+    android:paddingEnd="@dimen/spacing_xs"
+    android:paddingTop="@dimen/spacing_2xs"
+    android:paddingBottom="@dimen/spacing_2xs"
+    android:text=""
+    android:textColor="@color/textSecondary"
+    android:textSize="@dimen/text_xs"
+    android:textStyle="bold"/>

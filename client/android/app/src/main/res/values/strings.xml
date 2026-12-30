@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">知了</string>
+    <!-- U6 顶栏设置入口的无障碍文案(图标本身无文字) -->
+    <string name="settings_entry">设置</string>
+    <!-- G10 消息详情页: 头部 meta 与"主题"标签 -->
+    <string name="detail_meta_label">详情</string>
+    <string name="detail_topic_label">主题</string>
+    <!-- A2-2 正文容器:资源图片占位与音频/文件占位行(文案逐字沿用既有占位文本) -->
+    <string name="md_image_label">图片</string>
+    <string name="md_audio_label">🎙 音频</string>
+    <string name="md_file_label">📄 文件</string>
+    <!-- U7 收起态右下圆钮 / 展开态顶部「收起」chevron 的无障碍文案(纯图标,无可见文字) -->
+    <string name="composer_expand">展开发送栏</string>
+    <string name="composer_collapse">收起发送栏</string>
+    <!-- U4「关于」页(Ruling N:新增文案一律进 strings.xml) -->
+    <string name="about_title">关于</string>
+    <string name="about_back">‹ 返回</string>
+    <string name="about_version_format">版本 %1$s (%2$d)</string>
+    <string name="about_section_license">开源许可</string>
+    <string name="about_section_third_party">第三方组件</string>
+    <string name="about_section_manual">素材声明</string>
+    <string name="about_read_failed">(许可文本读取失败)</string>
+    <string name="about_third_party_empty">(未找到构建期生成的第三方清单,请重新构建)</string>
+    <string name="about_notices_read_failed">(素材声明文本读取失败)</string>
+    <!-- 连接状态文案(Ruling N:新增文案一律进 strings.xml;主界面与会话详情共用,见 ui/ConnectionStatus.kt) -->
+    <string name="conn_state_connected">已连接</string>
+    <string name="conn_state_connecting">连接中</string>
+    <string name="conn_state_disconnected">未连接</string>
+    <string name="conn_state_reconnecting">重连中</string>
+    <!-- 重要消息再提醒(spec §3.5:新增通知文案一律进 strings.xml,不再硬编码) -->
+    <string name="reminder_channel_name">重要消息提醒</string>
+    <string name="reminder_title_one">有一条重要消息长时间未读</string>
+    <string name="reminder_title_many">%1$d 条重要消息长时间未读</string>
+    <string name="reminder_text_fallback">打开知了查看详情</string>
+    <string name="detail_copy_label">复制</string>
+    <!-- 列表多选(Task 9,spec §6.2):工具条 + 删除二次确认。文案一律进 strings.xml,
+         硬编码会导致两处工具条/两个删除入口各写一遍而漂移;delete_confirm_* 由 Task 10 的详情页删除复用。 -->
+    <string name="selection_count">已选 %1$d 条</string>
+    <string name="empty_no_config">尚未配置服务器</string>
+    <string name="empty_no_messages">暂无消息</string>
+    <string name="empty_no_unread">暂无未读消息</string>
+    <string name="empty_go_settings">去设置</string>
+    <string name="action_delete">删除</string>
+    <string name="action_cancel">取消</string>
+    <!-- M-3(评审):单条删除保留"这条"口径;多选(N>1)走带参的 delete_selected_title。
+         两条都是 Task 10 的复用点 —— 详情页单条删除用前者,清空会话/多选删除用后者。 -->
+    <string name="delete_confirm_title">删除这条消息？</string>
+    <string name="delete_selected_title">删除 %1$d 条消息？</string>
+    <string name="delete_confirm_msg">删除后不会再从服务端补回。</string>
+    <!-- Task 10:会话详情返回条「⋮」的菜单项 / 无障碍文案 / 清空会话二次确认。
+         clear_topic 同时用作 contentDescription 与 PopupMenu 唯一项(无文字图标必须有可读文案)。 -->
+    <string name="clear_topic">清空该会话</string>
+    <string name="clear_topic_confirm_title">清空该会话？</string>
+    <string name="clear_topic_confirm_msg">删除后不会再从服务端补回。确定清空该会话？</string>
+</resources>

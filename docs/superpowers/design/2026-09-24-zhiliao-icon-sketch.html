@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>知了 · 品牌图标草图 v1</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; padding:28px 32px; background:#EEF1F5; color:#1B1F24;
+         font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  .sub { font-size:13px; color:#5B6570; margin-bottom:20px; }
+  .row { display:flex; gap:28px; align-items:flex-start; margin-bottom:22px; flex-wrap:wrap; }
+  .card { background:#fff; border-radius:14px; padding:18px 20px; box-shadow:0 1px 3px rgba(20,30,50,.10); }
+  .label { font-size:12px; font-weight:700; color:#1565C0; letter-spacing:.4px; margin-bottom:10px; }
+  .note { font-size:11.5px; color:#6B7480; line-height:1.6; margin-top:10px; max-width:330px; }
+  .masked { overflow:hidden; }
+  .stage { background:#F4F6F9; border-radius:14px; padding:16px; display:flex; gap:18px; align-items:center; }
+  /* 顶栏语境 mock */
+  .topbar { display:flex; align-items:center; gap:10px; background:#FFFFFF; border-radius:14px;
+            padding:12px 14px; width:660px; box-shadow:0 1px 2px rgba(20,30,50,.08); }
+  .logo36 { width:36px; height:36px; border-radius:10px; overflow:hidden; flex:none; }
+  .title { font-size:17px; font-weight:700; letter-spacing:1px; }
+  .badge { display:flex; align-items:center; gap:5px; background:#EAF7EE; color:#1B7F3B;
+           font-size:11.5px; padding:4px 9px; border-radius:9px; }
+  .dot { width:7px; height:7px; border-radius:50%; background:#28A745; }
+  .unread { background:#1565C0; color:#fff; font-size:11.5px; font-weight:700; padding:3px 8px; border-radius:9px; }
+  .gear { width:34px; height:34px; border-radius:10px; background:#EDF0F4; display:flex;
+          align-items:center; justify-content:center; font-size:16px; margin-left:auto; }
+  .grid { display:flex; gap:14px; align-items:flex-end; }
+  .cap { font-size:11px; color:#6B7480; text-align:center; margin-top:6px; }
+  ul { margin:6px 0 0 16px; padding:0; font-size:12px; color:#4A5460; line-height:1.75; }
+  code { background:#F0F3F7; padding:1px 5px; border-radius:4px; font-size:11.5px; }
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#1565C0"/><stop offset="1" stop-color="#1E88E5"/>
+  </linearGradient>
+</defs></svg>
+
+<h1>知了 · 品牌图标草图 v1</h1>
+<div class="sub">方案 1（蝉 + 声波弧）· 2026-09-24 · 自适应图标按 108×108 画布出图，虚线 = 72×72 安全区（红）/ 圆形蒙版内切圆 r=36（青）</div>
+
+<div class="row">
+  <div class="card">
+    <div class="label">A · 桌面启动图标（推荐主图）</div>
+    <div class="stage">
+      <div class="masked" style="width:192px;height:192px;border-radius:50%"><svg width="192" height="192" viewBox="-54 -54 108 108"><rect x="-54" y="-54" width="108" height="108" fill="url(#brandGrad)"/><g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.85">
+  <path d="M 14.8,-18.9 A 24,24 0 0 1 23.1,-6.6"/>
+  <path d="M 17.9,-22.9 A 29,29 0 0 1 27.9,-8.0"/>
+  <path d="M 20.9,-26.8 A 34,34 0 0 1 32.7,-9.4"/>
+  <path d="M -14.8,-18.9 A 24,24 0 0 0 -23.1,-6.6"/>
+  <path d="M -17.9,-22.9 A 29,29 0 0 0 -27.9,-8.0"/>
+  <path d="M -20.9,-26.8 A 34,34 0 0 0 -32.7,-9.4"/>
+</g>
+<g fill="#FFFFFF">
+  <g opacity="0.55">
+    <path d="M 6.5,-11 C 14,-7 20,3 21,17 C 16.5,10 10.5,1 5,-6.5 Z"/>
+    <path d="M -6.5,-11 C -14,-7 -20,3 -21,17 C -16.5,10 -10.5,1 -5,-6.5 Z"/>
+    <path d="M 5.5,-6 C 10.5,0.5 14.5,7 15.5,13 C 12,8 8,2 3.5,-1.5 Z"/>
+    <path d="M -5.5,-6 C -10.5,0.5 -14.5,7 -15.5,13 C -12,8 -8,2 -3.5,-1.5 Z"/>
+  </g>
+  <ellipse cx="0" cy="-20" rx="7.5" ry="5.8"/>
+  <path d="M -10.5,-13 C -11.5,-6 -6,-3.5 0,-3.5 C 6,-3.5 11.5,-6 10.5,-13 C 8,-16.5 4,-18 0,-18 C -4,-18 -8,-16.5 -10.5,-13 Z"/>
+  <path d="M -7.5,-3.5 C -7,8 -3.5,18 0,22.5 C 3.5,18 7,8 7.5,-3.5 Z"/>
+</g>
+<g fill="#1668bd">
+  <circle cx="-3.9" cy="-20.6" r="1.6"/>
+  <circle cx="3.9" cy="-20.6" r="1.6"/>
+</g></svg></div>
+      <div class="masked" style="width:192px;height:192px;border-radius:22%"><svg width="192" height="192" viewBox="-54 -54 108 108"><rect x="-54" y="-54" width="108" height="108" fill="url(#brandGrad)"/><g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.85">
+  <path d="M 14.8,-18.9 A 24,24 0 0 1 23.1,-6.6"/>
+  <path d="M 17.9,-22.9 A 29,29 0 0 1 27.9,-8.0"/>
+  <path d="M 20.9,-26.8 A 34,34 0 0 1 32.7,-9.4"/>
+  <path d="M -14.8,-18.9 A 24,24 0 0 0 -23.1,-6.6"/>
+  <path d="M -17.9,-22.9 A 29,29 0 0 0 -27.9,-8.0"/>
+  <path d="M -20.9,-26.8 A 34,34 0 0 0 -32.7,-9.4"/>
+</g>
+<g fill="#FFFFFF">
+  <g opacity="0.55">
+    <path d="M 6.5,-11 C 14,-7 20,3 21,17 C 16.5,10 10.5,1 5,-6.5 Z"/>
+    <path d="M -6.5,-11 C -14,-7 -20,3 -21,17 C -16.5,10 -10.5,1 -5,-6.5 Z"/>
+    <path d="M 5.5,-6 C 10.5,0.5 14.5,7 15.5,13 C 12,8 8,2 3.5,-1.5 Z"/>
+    <path d="M -5.5,-6 C -10.5,0.5 -14.5,7 -15.5,13 C -12,8 -8,2 -3.5,-1.5 Z"/>
+  </g>
+  <ellipse cx="0" cy="-20" rx="7.5" ry="5.8"/>
+  <path d="M -10.5,-13 C -11.5,-6 -6,-3.5 0,-3.5 C 6,-3.5 11.5,-6 10.5,-13 C 8,-16.5 4,-18 0,-18 C -4,-18 -8,-16.5 -10.5,-13 Z"/>
+  <path d="M -7.5,-3.5 C -7,8 -3.5,18 0,22.5 C 3.5,18 7,8 7.5,-3.5 Z"/>
+</g>
+<g fill="#1668bd">
+  <circle cx="-3.9" cy="-20.6" r="1.6"/>
+  <circle cx="3.9" cy="-20.6" r="1.6"/>
+</g></svg></div>
+      <div class="masked" style="width:192px;height:192px;border-radius:0"><svg width="192" height="192" viewBox="-54 -54 108 108"><rect x="-54" y="-54" width="108" height="108" fill="url(#brandGrad)"/><g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.85">
+  <path d="M 14.8,-18.9 A 24,24 0 0 1 23.1,-6.6"/>
+  <path d="M 17.9,-22.9 A 29,29 0 0 1 27.9,-8.0"/>
+  <path d="M 20.9,-26.8 A 34,34 0 0 1 32.7,-9.4"/>
+  <path d="M -14.8,-18.9 A 24,24 0 0 0 -23.1,-6.6"/>
+  <path d="M -17.9,-22.9 A 29,29 0 0 0 -27.9,-8.0"/>
+  <path d="M -20.9,-26.8 A 34,34 0 0 0 -32.7,-9.4"/>
+</g>
+<g fill="#FFFFFF">
+  <g opacity="0.55">
+    <path d="M 6.5,-11 C 14,-7 20,3 21,17 C 16.5,10 10.5,1 5,-6.5 Z"/>
+    <path d="M -6.5,-11 C -14,-7 -20,3 -21,17 C -16.5,10 -10.5,1 -5,-6.5 Z"/>
+    <path d="M 5.5,-6 C 10.5,0.5 14.5,7 15.5,13 C 12,8 8,2 3.5,-1.5 Z"/>
+    <path d="M -5.5,-6 C -10.5,0.5 -14.5,7 -15.5,13 C -12,8 -8,2 -3.5,-1.5 Z"/>
+  </g>
+  <ellipse cx="0" cy="-20" rx="7.5" ry="5.8"/>
+  <path d="M -10.5,-13 C -11.5,-6 -6,-3.5 0,-3.5 C 6,-3.5 11.5,-6 10.5,-13 C 8,-16.5 4,-18 0,-18 C -4,-18 -8,-16.5 -10.5,-13 Z"/>
+  <path d="M -7.5,-3.5 C -7,8 -3.5,18 0,22.5 C 3.5,18 7,8 7.5,-3.5 Z"/>
+</g>
+<g fill="#1668bd">
+  <circle cx="-3.9" cy="-20.6" r="1.6"/>
+  <circle cx="3.9" cy="-20.6" r="1.6"/>
+</g></svg></div>
+    </div>
+    <div class="note">左→右：圆形蒙版（Pixel/原生）、圆角方形（多数国产 ROM）、方形。三种蒙版下构图都完整，声波弧最外圈 r=34 仍在圆形蒙版内切圆 r=36 之内。</div>
+  </div>
+
+  <div class="card">
+    <div class="label">B · 对照：纯蝉剪影（无声波）</div>
+    <div class="stage">
+      <div class="masked" style="width:192px;height:192px;border-radius:50%"><svg width="192" height="192" viewBox="-54 -54 108 108"><rect x="-54" y="-54" width="108" height="108" fill="url(#brandGrad)"/>
+<g fill="#FFFFFF">
+  <g opacity="0.55">
+    <path d="M 6.5,-11 C 14,-7 20,3 21,17 C 16.5,10 10.5,1 5,-6.5 Z"/>
+    <path d="M -6.5,-11 C -14,-7 -20,3 -21,17 C -16.5,10 -10.5,1 -5,-6.5 Z"/>
+    <path d="M 5.5,-6 C 10.5,0.5 14.5,7 15.5,13 C 12,8 8,2 3.5,-1.5 Z"/>
+    <path d="M -5.5,-6 C -10.5,0.5 -14.5,7 -15.5,13 C -12,8 -8,2 -3.5,-1.5 Z"/>
+  </g>
+  <ellipse cx="0" cy="-20" rx="7.5" ry="5.8"/>
+  <path d="M -10.5,-13 C -11.5,-6 -6,-3.5 0,-3.5 C 6,-3.5 11.5,-6 10.5,-13 C 8,-16.5 4,-18 0,-18 C -4,-18 -8,-16.5 -10.5,-13 Z"/>
+  <path d="M -7.5,-3.5 C -7,8 -3.5,18 0,22.5 C 3.5,18 7,8 7.5,-3.5 Z"/>
+</g>
+<g fill="#1668bd">
+  <circle cx="-3.9" cy="-20.6" r="1.6"/>
+  <circle cx="3.9" cy="-20.6" r="1.6"/>
+</g></svg></div>
+      <div class="masked" style="width:192px;height:192px;border-radius:22%"><svg width="192" height="192" viewBox="-54 -54 108 108"><rect x="-54" y="-54" width="108" height="108" fill="url(#brandGrad)"/>
+<g fill="#FFFFFF">
+  <g opacity="0.55">
+    <path d="M 6.5,-11 C 14,-7 20,3 21,17 C 16.5,10 10.5,1 5,-6.5 Z"/>
+    <path d="M -6.5,-11 C -14,-7 -20,3 -21,17 C -16.5,10 -10.5,1 -5,-6.5 Z"/>
+    <path d="M 5.5,-6 C 10.5,0.5 14.5,7 15.5,13 C 12,8 8,2 3.5,-1.5 Z"/>
+    <path d="M -5.5,-6 C -10.5,0.5 -14.5,7 -15.5,13 C -12,8 -8,2 -3.5,-1.5 Z"/>
+  </g>
+  <ellipse cx="0" cy="-20" rx="7.5" ry="5.8"/>
+  <path d="M -10.5,-13 C -11.5,-6 -6,-3.5 0,-3.5 C 6,-3.5 11.5,-6 10.5,-13 C 8,-16.5 4,-18 0,-18 C -4,-18 -8,-16.5 -10.5,-13 Z"/>
+  <path d="M -7.5,-3.5 C -7,8 -3.5,18 0,22.5 C 3.5,18 7,8 7.5,-3.5 Z"/>
+</g>
+<g fill="#1668bd">
+  <circle cx="-3.9" cy="-20.6" r="1.6"/>
+  <circle cx="3.9" cy="-20.6" r="1.6"/>
+</g></svg></div>
+    </div>
+    <div class="note">去掉声波后更像"一个虫子徽章"，安静但少了"在播报"的动作暗示。可作降级方案。</div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="card">
+    <div class="label">C · 顶栏 Logo（36dp 实际尺寸 · 语境）</div>
+    <div class="topbar">
+      <div class="logo36"><svg width="36" height="36" viewBox="-54 -54 108 108"><rect x="-54" y="-54" width="108" height="108" fill="url(#brandGrad)"/>
+<g fill="#FFFFFF">
+  <g opacity="0.55">
+    <path d="M 6.5,-11 C 14,-7 20,3 21,17 C 16.5,10 10.5,1 5,-6.5 Z"/>
+    <path d="M -6.5,-11 C -14,-7 -20,3 -21,17 C -16.5,10 -10.5,1 -5,-6.5 Z"/>
+    <path d="M 5.5,-6 C 10.5,0.5 14.5,7 15.5,13 C 12,8 8,2 3.5,-1.5 Z"/>
+    <path d="M -5.5,-6 C -10.5,0.5 -14.5,7 -15.5,13 C -12,8 -8,2 -3.5,-1.5 Z"/>
+  </g>
+  <ellipse cx="0" cy="-20" rx="7.5" ry="5.8"/>
+  <path d="M -10.5,-13 C -11.5,-6 -6,-3.5 0,-3.5 C 6,-3.5 11.5,-6 10.5,-13 C 8,-16.5 4,-18 0,-18 C -4,-18 -8,-16.5 -10.5,-13 Z"/>
+  <path d="M -7.5,-3.5 C -7,8 -3.5,18 0,22.5 C 3.5,18 7,8 7.5,-3.5 Z"/>
+</g>
+<g fill="#1668bd">
+  <circle cx="-3.9" cy="-20.6" r="1.6"/>
+  <circle cx="3.9" cy="-20.6" r="1.6"/>
+</g></svg></div>
+      <div class="title">知了</div>
+      <div class="badge"><span class="dot"></span>已连接</div>
+      <div class="unread">3</div>
+      <div class="gear">⚙️</div>
+    </div>
+    <div class="note">顶栏尺寸下声波弧会糊成一团，所以 <b>Logo 只放蝉</b>；右侧 ⚙️ 是 U6 要换掉的现状 emoji（保留在此作对照）。</div>
+  </div>
+
+  <div class="card">
+    <div class="label">D · 小尺寸可辨识度</div>
+    <div class="grid">
+      <div><div class="masked" style="width:72px;height:72px;border-radius:22%"><svg width="72" height="72" viewBox="-54 -54 108 108"><rect x="-54" y="-54" width="108" height="108" fill="url(#brandGrad)"/><g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.85">
+  <path d="M 14.8,-18.9 A 24,24 0 0 1 23.1,-6.6"/>
+  <path d="M 17.9,-22.9 A 29,29 0 0 1 27.9,-8.0"/>
+  <path d="M 20.9,-26.8 A 34,34 0 0 1 32.7,-9.4"/>
+  <path d="M -14.8,-18.9 A 24,24 0 0 0 -23.1,-6.6"/>
+  <path d="M -17.9,-22.9 A 29,29 0 0 0 -27.9,-8.0"/>
+  <path d="M -20.9,-26.8 A 34,34 0 0 0 -32.7,-9.4"/>
+</g>
+<g fill="#FFFFFF">
+  <g opacity="0.55">
+    <path d="M 6.5,-11 C 14,-7 20,3 21,17 C 16.5,10 10.5,1 5,-6.5 Z"/>
+    <path d="M -6.5,-11 C -14,-7 -20,3 -21,17 C -16.5,10 -10.5,1 -5,-6.5 Z"/>
+    <path d="M 5.5,-6 C 10.5,0.5 14.5,7 15.5,13 C 12,8 8,2 3.5,-1.5 Z"/>
+    <path d="M -5.5,-6 C -10.5,0.5 -14.5,7 -15.5,13 C -12,8 -8,2 -3.5,-1.5 Z"/>
+  </g>
+  <ellipse cx="0" cy="-20" rx="7.5" ry="5.8"/>
+  <path d="M -10.5,-13 C -11.5,-6 -6,-3.5 0,-3.5 C 6,-3.5 11.5,-6 10.5,-13 C 8,-16.5 4,-18 0,-18 C -4,-18 -8,-16.5 -10.5,-13 Z"/>
+  <path d="M -7.5,-3.5 C -7,8 -3.5,18 0,22.5 C 3.5,18 7,8 7.5,-3.5 Z"/>
+</g>
+<g fill="#1668bd">
+  <circle cx="-3.9" cy="-20.6" r="1.6"/>
+  <circle cx="3.9" cy="-20.6" r="1.6"/>
+</g></svg></div><div class="cap">72px</div></div>
+      <div><div class="masked" style="width:48px;height:48px;border-radius:22%"><svg width="48" height="48" viewBox="-54 -54 108 108"><rect x="-54" y="-54" width="108" height="108" fill="url(#brandGrad)"/><g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.85">
+  <path d="M 14.8,-18.9 A 24,24 0 0 1 23.1,-6.6"/>
+  <path d="M 17.9,-22.9 A 29,29 0 0 1 27.9,-8.0"/>
+  <path d="M 20.9,-26.8 A 34,34 0 0 1 32.7,-9.4"/>
+  <path d="M -14.8,-18.9 A 24,24 0 0 0 -23.1,-6.6"/>
+  <path d="M -17.9,-22.9 A 29,29 0 0 0 -27.9,-8.0"/>
+  <path d="M -20.9,-26.8 A 34,34 0 0 0 -32.7,-9.4"/>
+</g>
+<g fill="#FFFFFF">
+  <g opacity="0.55">
+    <path d="M 6.5,-11 C 14,-7 20,3 21,17 C 16.5,10 10.5,1 5,-6.5 Z"/>
+    <path d="M -6.5,-11 C -14,-7 -20,3 -21,17 C -16.5,10 -10.5,1 -5,-6.5 Z"/>
+    <path d="M 5.5,-6 C 10.5,0.5 14.5,7 15.5,13 C 12,8 8,2 3.5,-1.5 Z"/>
+    <path d="M -5.5,-6 C -10.5,0.5 -14.5,7 -15.5,13 C -12,8 -8,2 -3.5,-1.5 Z"/>
+  </g>
+  <ellipse cx="0" cy="-20" rx="7.5" ry="5.8"/>
+  <path d="M -10.5,-13 C -11.5,-6 -6,-3.5 0,-3.5 C 6,-3.5 11.5,-6 10.5,-13 C 8,-16.5 4,-18 0,-18 C -4,-18 -8,-16.5 -10.5,-13 Z"/>
+  <path d="M -7.5,-3.5 C -7,8 -3.5,18 0,22.5 C 3.5,18 7,8 7.5,-3.5 Z"/>
+</g>
+<g fill="#1668bd">
+  <circle cx="-3.9" cy="-20.6" r="1.6"/>
+  <circle cx="3.9" cy="-20.6" r="1.6"/>
+</g></svg></div><div class="cap">48px</div></div>
+      <div><div class="masked" style="width:32px;height:32px;border-radius:22%"><svg width="32" height="32" viewBox="-54 -54 108 108"><rect x="-54" y="-54" width="108" height="108" fill="url(#brandGrad)"/><g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.85">
+  <path d="M 14.8,-18.9 A 24,24 0 0 1 23.1,-6.6"/>
+  <path d="M 17.9,-22.9 A 29,29 0 0 1 27.9,-8.0"/>
+  <path d="M 20.9,-26.8 A 34,34 0 0 1 32.7,-9.4"/>
+  <path d="M -14.8,-18.9 A 24,24 0 0 0 -23.1,-6.6"/>
+  <path d="M -17.9,-22.9 A 29,29 0 0 0 -27.9,-8.0"/>
+  <path d="M -20.9,-26.8 A 34,34 0 0 0 -32.7,-9.4"/>
+</g>
+<g fill="#FFFFFF">
+  <g opacity="0.55">
+    <path d="M 6.5,-11 C 14,-7 20,3 21,17 C 16.5,10 10.5,1 5,-6.5 Z"/>
+    <path d="M -6.5,-11 C -14,-7 -20,3 -21,17 C -16.5,10 -10.5,1 -5,-6.5 Z"/>
+    <path d="M 5.5,-6 C 10.5,0.5 14.5,7 15.5,13 C 12,8 8,2 3.5,-1.5 Z"/>
+    <path d="M -5.5,-6 C -10.5,0.5 -14.5,7 -15.5,13 C -12,8 -8,2 -3.5,-1.5 Z"/>
+  </g>
+  <ellipse cx="0" cy="-20" rx="7.5" ry="5.8"/>
+  <path d="M -10.5,-13 C -11.5,-6 -6,-3.5 0,-3.5 C 6,-3.5 11.5,-6 10.5,-13 C 8,-16.5 4,-18 0,-18 C -4,-18 -8,-16.5 -10.5,-13 Z"/>
+  <path d="M -7.5,-3.5 C -7,8 -3.5,18 0,22.5 C 3.5,18 7,8 7.5,-3.5 Z"/>
+</g>
+<g fill="#1668bd">
+  <circle cx="-3.9" cy="-20.6" r="1.6"/>
+  <circle cx="3.9" cy="-20.6" r="1.6"/>
+</g></svg></div><div class="cap">32px</div></div>
+      <div><div class="masked" style="width:24px;height:24px;border-radius:22%"><svg width="24" height="24" viewBox="-54 -54 108 108"><rect x="-54" y="-54" width="108" height="108" fill="url(#brandGrad)"/><g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.85">
+  <path d="M 14.8,-18.9 A 24,24 0 0 1 23.1,-6.6"/>
+  <path d="M 17.9,-22.9 A 29,29 0 0 1 27.9,-8.0"/>
+  <path d="M 20.9,-26.8 A 34,34 0 0 1 32.7,-9.4"/>
+  <path d="M -14.8,-18.9 A 24,24 0 0 0 -23.1,-6.6"/>
+  <path d="M -17.9,-22.9 A 29,29 0 0 0 -27.9,-8.0"/>
+  <path d="M -20.9,-26.8 A 34,34 0 0 0 -32.7,-9.4"/>
+</g>
+<g fill="#FFFFFF">
+  <g opacity="0.55">
+    <path d="M 6.5,-11 C 14,-7 20,3 21,17 C 16.5,10 10.5,1 5,-6.5 Z"/>
+    <path d="M -6.5,-11 C -14,-7 -20,3 -21,17 C -16.5,10 -10.5,1 -5,-6.5 Z"/>
+    <path d="M 5.5,-6 C 10.5,0.5 14.5,7 15.5,13 C 12,8 8,2 3.5,-1.5 Z"/>
+    <path d="M -5.5,-6 C -10.5,0.5 -14.5,7 -15.5,13 C -12,8 -8,2 -3.5,-1.5 Z"/>
+  </g>
+  <ellipse cx="0" cy="-20" rx="7.5" ry="5.8"/>
+  <path d="M -10.5,-13 C -11.5,-6 -6,-3.5 0,-3.5 C 6,-3.5 11.5,-6 10.5,-13 C 8,-16.5 4,-18 0,-18 C -4,-18 -8,-16.5 -10.5,-13 Z"/>
+  <path d="M -7.5,-3.5 C -7,8 -3.5,18 0,22.5 C 3.5,18 7,8 7.5,-3.5 Z"/>
+</g>
+<g fill="#1668bd">
+  <circle cx="-3.9" cy="-20.6" r="1.6"/>
+  <circle cx="3.9" cy="-20.6" r="1.6"/>
+</g></svg></div><div class="cap">24px</div></div>
+    </div>
+    <div class="note">48px 以下声波开始并线、蝉翼变糊——这正是自适应图标要配 <code>monochrome</code> 层的原因。</div>
+  </div>
+
+  <div class="card">
+    <div class="label">E · monochrome 层（Android 13+ 主题图标）</div>
+    <div class="stage" style="background:#DDE3EA">
+      <div class="masked" style="width:120px;height:120px;border-radius:50%"><svg width="120" height="120" viewBox="-54 -54 108 108"><rect x="-54" y="-54" width="108" height="108" fill="#8A929C"/><g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.85">
+  <path d="M 14.8,-18.9 A 24,24 0 0 1 23.1,-6.6"/>
+  <path d="M 17.9,-22.9 A 29,29 0 0 1 27.9,-8.0"/>
+  <path d="M 20.9,-26.8 A 34,34 0 0 1 32.7,-9.4"/>
+  <path d="M -14.8,-18.9 A 24,24 0 0 0 -23.1,-6.6"/>
+  <path d="M -17.9,-22.9 A 29,29 0 0 0 -27.9,-8.0"/>
+  <path d="M -20.9,-26.8 A 34,34 0 0 0 -32.7,-9.4"/>
+</g>
+<g fill="#FFFFFF">
+  <g opacity="0.55">
+    <path d="M 6.5,-11 C 14,-7 20,3 21,17 C 16.5,10 10.5,1 5,-6.5 Z"/>
+    <path d="M -6.5,-11 C -14,-7 -20,3 -21,17 C -16.5,10 -10.5,1 -5,-6.5 Z"/>
+    <path d="M 5.5,-6 C 10.5,0.5 14.5,7 15.5,13 C 12,8 8,2 3.5,-1.5 Z"/>
+    <path d="M -5.5,-6 C -10.5,0.5 -14.5,7 -15.5,13 C -12,8 -8,2 -3.5,-1.5 Z"/>
+  </g>
+  <ellipse cx="0" cy="-20" rx="7.5" ry="5.8"/>
+  <path d="M -10.5,-13 C -11.5,-6 -6,-3.5 0,-3.5 C 6,-3.5 11.5,-6 10.5,-13 C 8,-16.5 4,-18 0,-18 C -4,-18 -8,-16.5 -10.5,-13 Z"/>
+  <path d="M -7.5,-3.5 C -7,8 -3.5,18 0,22.5 C 3.5,18 7,8 7.5,-3.5 Z"/>
+</g>
+<g fill="#8A929C">
+  <circle cx="-3.9" cy="-20.6" r="1.6"/>
+  <circle cx="3.9" cy="-20.6" r="1.6"/>
+</g></svg></div>
+      <div class="masked" style="width:120px;height:120px;border-radius:50%"><svg width="120" height="120" viewBox="-54 -54 108 108"><rect x="-54" y="-54" width="108" height="108" fill="#4A5460"/><g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.85">
+  <path d="M 14.8,-18.9 A 24,24 0 0 1 23.1,-6.6"/>
+  <path d="M 17.9,-22.9 A 29,29 0 0 1 27.9,-8.0"/>
+  <path d="M 20.9,-26.8 A 34,34 0 0 1 32.7,-9.4"/>
+  <path d="M -14.8,-18.9 A 24,24 0 0 0 -23.1,-6.6"/>
+  <path d="M -17.9,-22.9 A 29,29 0 0 0 -27.9,-8.0"/>
+  <path d="M -20.9,-26.8 A 34,34 0 0 0 -32.7,-9.4"/>
+</g>
+<g fill="#FFFFFF">
+  <g opacity="0.55">
+    <path d="M 6.5,-11 C 14,-7 20,3 21,17 C 16.5,10 10.5,1 5,-6.5 Z"/>
+    <path d="M -6.5,-11 C -14,-7 -20,3 -21,17 C -16.5,10 -10.5,1 -5,-6.5 Z"/>
+    <path d="M 5.5,-6 C 10.5,0.5 14.5,7 15.5,13 C 12,8 8,2 3.5,-1.5 Z"/>
+    <path d="M -5.5,-6 C -10.5,0.5 -14.5,7 -15.5,13 C -12,8 -8,2 -3.5,-1.5 Z"/>
+  </g>
+  <ellipse cx="0" cy="-20" rx="7.5" ry="5.8"/>
+  <path d="M -10.5,-13 C -11.5,-6 -6,-3.5 0,-3.5 C 6,-3.5 11.5,-6 10.5,-13 C 8,-16.5 4,-18 0,-18 C -4,-18 -8,-16.5 -10.5,-13 Z"/>
+  <path d="M -7.5,-3.5 C -7,8 -3.5,18 0,22.5 C 3.5,18 7,8 7.5,-3.5 Z"/>
+</g>
+<g fill="#4A5460">
+  <circle cx="-3.9" cy="-20.6" r="1.6"/>
+  <circle cx="3.9" cy="-20.6" r="1.6"/>
+</g></svg></div>
+    </div>
+    <div class="note">系统会把这一层当蒙版去染色（跟随壁纸主题）。现在 <code>ic_launcher.xml</code> 只有 background + foreground 两层。</div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="card">
+    <div class="label">F · 安全区核对（108 画布）</div>
+    <div style="background:#F4F6F9;border-radius:14px;padding:16px">
+      <svg width="288" height="288" viewBox="-54 -54 108 108"><rect x="-54" y="-54" width="108" height="108" fill="url(#brandGrad)"/><g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.85">
+  <path d="M 14.8,-18.9 A 24,24 0 0 1 23.1,-6.6"/>
+  <path d="M 17.9,-22.9 A 29,29 0 0 1 27.9,-8.0"/>
+  <path d="M 20.9,-26.8 A 34,34 0 0 1 32.7,-9.4"/>
+  <path d="M -14.8,-18.9 A 24,24 0 0 0 -23.1,-6.6"/>
+  <path d="M -17.9,-22.9 A 29,29 0 0 0 -27.9,-8.0"/>
+  <path d="M -20.9,-26.8 A 34,34 0 0 0 -32.7,-9.4"/>
+</g>
+<g fill="#FFFFFF">
+  <g opacity="0.55">
+    <path d="M 6.5,-11 C 14,-7 20,3 21,17 C 16.5,10 10.5,1 5,-6.5 Z"/>
+    <path d="M -6.5,-11 C -14,-7 -20,3 -21,17 C -16.5,10 -10.5,1 -5,-6.5 Z"/>
+    <path d="M 5.5,-6 C 10.5,0.5 14.5,7 15.5,13 C 12,8 8,2 3.5,-1.5 Z"/>
+    <path d="M -5.5,-6 C -10.5,0.5 -14.5,7 -15.5,13 C -12,8 -8,2 -3.5,-1.5 Z"/>
+  </g>
+  <ellipse cx="0" cy="-20" rx="7.5" ry="5.8"/>
+  <path d="M -10.5,-13 C -11.5,-6 -6,-3.5 0,-3.5 C 6,-3.5 11.5,-6 10.5,-13 C 8,-16.5 4,-18 0,-18 C -4,-18 -8,-16.5 -10.5,-13 Z"/>
+  <path d="M -7.5,-3.5 C -7,8 -3.5,18 0,22.5 C 3.5,18 7,8 7.5,-3.5 Z"/>
+</g>
+<g fill="#1668bd">
+  <circle cx="-3.9" cy="-20.6" r="1.6"/>
+  <circle cx="3.9" cy="-20.6" r="1.6"/>
+</g><circle cx="0" cy="0" r="36" fill="none" stroke="#FF3D71" stroke-width="1.2" stroke-dasharray="4 3"/>
+       <rect x="-36" y="-36" width="72" height="72" fill="none" stroke="#00B8D9" stroke-width="1.2" stroke-dasharray="4 3"/></svg>
+    </div>
+  </div>
+  <div class="card" style="flex:1">
+    <div class="label">构图说明 / 待你裁定</div>
+    <ul>
+      <li>蝉 = 俯视对称：头（含两眼）+ 前胸背板 + 收尖腹部；前后翅各一对，翅用 55% 白叠出"薄翼"层次。</li>
+      <li>声波弧 = 3 条等距弧，左右对称，中心对齐蝉身，暗示"鸣叫/播报"。</li>
+      <li>底色沿用现有品牌蓝渐变 <code>#1565C0 → #1E88E5</code>（与 <code>bg_logo.xml</code> 一致）。</li>
+      <li><b>待定 1</b>：声波弧要（A）还是不要（B）？</li>
+      <li><b>待定 2</b>：桌面图标要不要一起换成蝉？还是保留现有的"气泡 + 铃铛"（功能更直白）？</li>
+      <li><b>待定 3</b>：要不要加 monochrome 层（E）？</li>
+    </ul>
+  </div>
+</div>
+</body></html>

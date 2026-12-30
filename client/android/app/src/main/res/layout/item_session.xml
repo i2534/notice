@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 会话列表条目(mockup-b .conv): 分隔线列表, 非卡片。
+     白底 @color/surface(勿写死 white) + 底部 1dp 分隔线 @color/colorLine。
+     左 44dp 圆角12dp 头像(topic 首字符) | 中 topic 15sp bold + 摘要 12.5sp 单行省略 | 右 时间 11sp + 未读数字角标(0 时 GONE)。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:background="@color/surface">
+  <LinearLayout
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="horizontal" android:gravity="center_vertical"
+      android:paddingStart="@dimen/spacing_m" android:paddingEnd="@dimen/spacing_m"
+      android:paddingTop="@dimen/spacing_s" android:paddingBottom="@dimen/spacing_s">
+    <!-- 左: 头像(44dp 圆角12dp colorAvbg, 内 topic 首字符) -->
+    <TextView
+        android:id="@+id/sessionAvatar"
+        android:layout_width="44dp" android:layout_height="44dp"
+        android:background="@drawable/bg_avatar"
+        android:gravity="center"
+        android:maxLines="1" android:ellipsize="end"
+        android:includeFontPadding="false"
+        android:textSize="@dimen/text_xl" android:textStyle="bold"
+        android:textColor="@color/onSurface"/>
+    <!-- 中: topic + 摘要 -->
+    <LinearLayout
+        android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="@dimen/spacing_s" android:layout_marginEnd="@dimen/spacing_s"
+        android:orientation="vertical">
+      <TextView
+          android:id="@+id/sessionTopic"
+          android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:maxLines="1" android:ellipsize="end"
+          android:textSize="@dimen/text_conv_topic" android:textStyle="bold"
+          android:textColor="@color/onSurface"/>
+      <TextView
+          android:id="@+id/sessionSummary"
+          android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/spacing_2xs"
+          android:maxLines="1" android:ellipsize="end"
+          android:textSize="@dimen/text_conv_summary"
+          android:textColor="@color/textSecondary"/>
+    </LinearLayout>
+    <!-- 右: 时间 + 未读数字角标(0 时 GONE) -->
+    <LinearLayout
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:orientation="vertical" android:gravity="end">
+      <TextView
+          android:id="@+id/sessionTime"
+          android:layout_width="wrap_content" android:layout_height="wrap_content"
+          android:textSize="@dimen/text_xs"
+          android:textColor="@color/textSecondary"/>
+      <TextView
+          android:id="@+id/sessionUnread"
+          android:layout_width="wrap_content" android:layout_height="18dp"
+          android:minWidth="18dp"
+          android:layout_marginTop="@dimen/spacing_2xs"
+          android:paddingStart="@dimen/spacing_2xs" android:paddingEnd="@dimen/spacing_2xs"
+          android:gravity="center"
+          android:background="@drawable/bg_unread_badge"
+          android:textSize="@dimen/text_xs" android:textStyle="bold"
+          android:textColor="#FFFFFF"
+          android:visibility="gone"/>
+    </LinearLayout>
+  </LinearLayout>
+  <!-- 底部 1dp 分隔线(RecyclerView 不支持 android:divider, 用条目内 View) -->
+  <View
+      android:layout_width="match_parent" android:layout_height="1dp"
+      android:background="@color/colorLine"/>
+</LinearLayout>

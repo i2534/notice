@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- V5 发送输入框背景(mockup .composer .inp): 圆角 20dp + 灰底(colorSoftbg 即设计稿 softbg, 深色自动覆盖) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/colorSoftbg"/>
+    <corners android:radius="20dp"/>
+</shape>

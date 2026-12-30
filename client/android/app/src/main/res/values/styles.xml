@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- G3 底部面板窗口动画(非设计稿要求, 属体验增强) -->
+    <style name="NoticeBottomSheetAnim">
+        <item name="android:windowEnterAnimation">@anim/notice_sheet_in</item>
+        <item name="android:windowExitAnimation">@anim/notice_sheet_out</item>
+    </style>
+
+    <!-- U4「关于」页的小节标题 / 正文;尺寸一律引用 @dimen token,不写字面量 -->
+    <style name="NoticeAboutSection">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/spacing_l</item>
+        <item name="android:textColor">@color/onSurface</item>
+        <item name="android:textSize">@dimen/text_m</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="NoticeAboutBody">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/spacing_2xs</item>
+        <item name="android:lineSpacingExtra">@dimen/spacing_2xs</item>
+        <item name="android:textColor">@color/textSecondary</item>
+        <item name="android:textSize">@dimen/text_xs</item>
+        <item name="android:typeface">monospace</item>
+    </style>
+</resources>

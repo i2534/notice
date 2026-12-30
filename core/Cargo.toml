@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = ["notice-protocol", "notice-mqtt", "notice-ffi"]
+
+[workspace.package]
+edition = "2021"
+authors = ["i2534 <i2534@163.com>"]
+license = "MIT"
+repository = "https://github.com/i2534/notice"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.23"
+flate2 = "1"
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net"] }
+rumqttc-v5-next = "=0.34.0"
+uniffi = { version = "=0.31.0" }

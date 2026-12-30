@@ -1,0 +1,54 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:layout_marginStart="@dimen/spacing_s" android:layout_marginEnd="@dimen/spacing_s"
+    android:layout_marginTop="@dimen/msg_card_vgap" android:layout_marginBottom="@dimen/msg_card_vgap"
+    android:paddingTop="@dimen/msg_card_vpad" android:paddingBottom="@dimen/msg_card_vpad"
+    android:paddingLeft="@dimen/spacing_s" android:paddingRight="@dimen/spacing_s"
+    android:background="@drawable/bg_msg_card">
+  <!-- 标题行(mockup .msgf .top): 标题(仅非空显示)+ self 卡片"已发送"badge; self 标题固定"我", 非 self 有 title 才显示整行 -->
+  <LinearLayout
+      android:id="@+id/itemMessageTop"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="horizontal" android:gravity="center_vertical"
+      android:layout_marginBottom="@dimen/spacing_2xs"
+      android:visibility="gone">
+    <TextView
+        android:id="@+id/itemMessageTitle"
+        android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textSize="@dimen/text_m" android:textStyle="bold"
+        android:textColor="@color/onSurface"/>
+    <TextView
+        android:id="@+id/itemMessageBadge"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_xs"
+        android:paddingLeft="6dp" android:paddingRight="6dp"
+        android:paddingTop="1dp" android:paddingBottom="1dp"
+        android:background="@drawable/bg_badge_self"
+        android:text="已发送"
+        android:textSize="@dimen/msg_badge_text"
+        android:textColor="#FFFFFF"
+        android:visibility="gone"/>
+  </LinearLayout>
+  <!-- meta: topic · 时间, 灰字(mockup .msgf .meta) -->
+  <TextView
+      android:id="@+id/itemMessageMeta"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:textSize="@dimen/text_xs"
+      android:textColor="@color/textSecondary"/>
+  <!-- body: Markdown 正文容器(A2-3):按段生成子视图, 折叠由 setCollapseToLines 按形态分两路
+       (单一文本段 = 该 TextView 的 maxLines 行盒边界截断;多段 = 容器夹高度, **未修**) + 渐变遮罩;
+       TextView 专有属性(textSize/lineSpacingMultiplier/textColor)已删 —— 正文样式来自 DesignMarkdownTheme
+       + 容器代码(setTextSize(text_m) / setLineSpacing(mult=1, add=目标−自然), 目标 = 1.5 × 字号)。 -->
+  <com.notice.android.ui.markdown.MessageBodyView
+      android:id="@+id/itemMessageBody"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:layout_marginTop="@dimen/msg_card_body_gap"/>
+  <!-- R1:遮罩背景改由 CollapseFade 在 bind 时按容器底色(surface)现算(原 @drawable/bg_fade 已删),
+       几何(高度 @dimen/msg_card_fade_h + 覆盖 -36dp)与气泡侧同源。 -->
+  <View
+      android:id="@+id/itemMessageFade"
+      android:layout_width="match_parent" android:layout_height="@dimen/msg_card_fade_h"
+      android:layout_marginTop="-36dp"/>
+</LinearLayout>

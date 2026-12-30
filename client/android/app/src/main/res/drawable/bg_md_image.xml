@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A2-2 资源图片占位(设计稿 .md .img):
+     圆角 10dp + 线性渐变。设计稿 CSS 是 135deg(左上→右下),Android shape 的 angle 语义不同,
+     等价物是 315(0 = 左→右、45 = 左下→右上、90 = 下→上、135 = 右下→左上、180 = 右→左、
+     225 = 右上→左下、270 = 上→下(纯竖直)、315 = 左上→右下(对角));测试 MessageBodyViewTest
+     断言 getOrientation() == TL_BR 看守这一点。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="315"
+        android:startColor="@color/md_img_from"
+        android:endColor="@color/md_img_to"
+        android:type="linear"/>
+    <corners android:radius="@dimen/md_img_radius"/>
+</shape>

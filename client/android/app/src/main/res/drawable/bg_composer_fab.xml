@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- U7 收起态右下圆钮底色: oval, 填充 @color/colorSoftbg(与设置页 iconBox 同款软底, 深色自动覆盖)。
+     阴影由布局上的 android:elevation 提供, 不用 drawable 模拟。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="@color/colorSoftbg"/>
+</shape>

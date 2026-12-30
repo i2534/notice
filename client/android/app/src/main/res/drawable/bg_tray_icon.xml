@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 附件托盘图标盒(mockup .tray .item .ic): 46dp 圆角 12dp + surface 底 + 1dp colorLine 描边, 内嵌 20sp emoji -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/surface"/>
+    <corners android:radius="12dp"/>
+    <stroke android:width="1dp" android:color="@color/colorLine"/>
+</shape>

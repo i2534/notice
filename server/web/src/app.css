@@ -1,0 +1,128 @@
+/* 浅色默认(对齐 Android values/colors.xml),深色见下方 :root[data-theme="dark"]。
+   两表变量集合完整且对称:主题切换只切 data-theme,不写 inline 变量,无残留。 */
+:root {
+  color-scheme: light;
+  /* 新命名色板 */
+  --accent: #1565C0;
+  --accent-hover: #1254A1;
+  --bg-primary: #F2F4F7;
+  --bg-secondary: #FFFFFF;
+  --bg-elevated: #F7F8FA;
+  --bg-soft: #EEF1F4;
+  --border: #E6E9EE;
+  --text-primary: #1C1F26;
+  --text-secondary: #6B7280;
+  --text-hint: #596170;
+  --success: #16A34A;
+  --warning: #D97706;
+  --danger: #DC2626;
+  /* 既有组件沿用的别名(与新命名一一对应,保持对称) */
+  --bg-deep: #F2F4F7;
+  --bg-surface: #FFFFFF;
+  --bg-card: #F7F8FA;
+  --bg-hover: #EEF1F4;
+  --border-light: #D8DEE6;
+  --accent-secondary: #1254A1;
+  --accent-glow: rgba(21, 101, 192, .20);
+  --accent-alpha-8: rgba(21, 101, 192, .08);
+  --accent-alpha-15: rgba(21, 101, 192, .15);
+  --text-on-accent: #FFFFFF;
+  --text-on-accent-light: #FFFFFF;
+  --danger-dim: rgba(220, 38, 38, .10);
+  --warning-dim: rgba(217, 119, 6, .12);
+  --info: #1565C0;
+  --shadow: 0 2px 16px rgba(28, 31, 38, .10);
+  --shadow-sm: 0 2px 8px rgba(28, 31, 38, .06);
+  --shadow-lg: 0 24px 64px rgba(28, 31, 38, .18);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  /* 新命名色板(对齐 Android values-night/colors.xml) */
+  --accent: #5AA7F0;
+  --accent-hover: #7FB6F2;
+  --bg-primary: #14161C;
+  --bg-secondary: #1A1D24;
+  --bg-elevated: #232733;
+  --bg-soft: #20242D;
+  --border: #2A2E37;
+  --text-primary: #E6E9EF;
+  --text-secondary: #9AA4AF;
+  --text-hint: #8B95A5;
+  --success: #2EBD63;
+  --warning: #FBBF24;
+  --danger: #F87171;
+  /* 既有组件沿用的别名(与新命名一一对应,保持对称) */
+  --bg-deep: #14161C;
+  --bg-surface: #1A1D24;
+  --bg-card: #232733;
+  --bg-hover: #2E3442;
+  --border-light: #39404E;
+  --accent-secondary: #3E8EDE;
+  --accent-glow: rgba(90, 167, 240, .25);
+  --accent-alpha-8: rgba(90, 167, 240, .10);
+  --accent-alpha-15: rgba(90, 167, 240, .15);
+  --text-on-accent: #0D1526;
+  --text-on-accent-light: #FFFFFF;
+  --danger-dim: rgba(248, 113, 113, .12);
+  --warning-dim: rgba(251, 191, 36, .15);
+  --info: #5AA7F0;
+  --shadow: 0 2px 16px rgba(0, 0, 0, .40);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, .20);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, .50);
+}
+
+:root {
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --sidebar-width: 220px;
+  --z-fab: 10;
+  --z-topbar: 20;
+  --z-overlay-mobile: 190;
+  --z-sidebar-mobile: 200;
+  --z-overlay-modal: 300;
+  --z-modal: 310;
+  --z-overlay-panel: 400;
+  --z-panel: 410;
+  --z-overlay-about: 500;
+  --z-about: 510;
+  --z-overlay-confirm: 600;
+  --z-confirm: 610;
+  --z-toast: 700;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --fs-xs: 10px;
+  --fs-sm: 12px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 18px;
+  --fs-2xl: 22px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur-normal: 150ms;
+  --dur-slow: 200ms;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html,body { height:100%; height:100dvh; overflow:hidden; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  background:var(--bg-deep); color:var(--text-primary);
+}
+#app { height:100vh; height:100dvh; height:var(--app-height, 100dvh); display:flex; }
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+
+/* Responsive: 640px —— .filter-pill / .topbar / .message-list / .send-panel 的移动端
+   规则已移入各自 .svelte 组件的 <style>(scoped 特异性高于本全局表,否则被盖掉)。 */
+@media (max-width: 640px) {
+  .search-box { max-width:100% !important; }
+  .filter-bar { flex-wrap:wrap; }
+}

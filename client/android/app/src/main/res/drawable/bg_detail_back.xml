@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 会话详情返回按钮底(mockup-b .dhead .back): 圆角 8dp 纯色 @color/colorSoftbg(设计稿 .dhead .back 的 softbg), 无描边 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/colorSoftbg"/>
+    <corners android:radius="@dimen/radius_sm"/>
+</shape>

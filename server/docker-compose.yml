@@ -1,0 +1,68 @@
+# notice-server 一键部署(docker compose)
+#
+#   1) 准备鉴权 token(必填):
+#        cp .env.example .env && vi .env        # 或 export AUTH_TOKEN=...
+#   2) 启动:
+#        docker compose up -d
+#   3) 查看:
+#        docker compose ps && curl -s localhost:9090/health
+#        Web 控制台 http://localhost:9090/
+#        docker compose logs -f notice-server   # 日志默认只输出到容器 stdout(见下 environment)
+#
+# 安全提醒:不要用开源示例值 notice123;token 决定 /webhook 与 MQTT 的鉴权。
+# 需要完整配置(资源白名单/限流/ACL 等)时,参考 config.example.yaml 自己写一份,
+# 然后放开下面的 config.yaml 挂载行 —— 注意挂载后环境变量仍优先级最高。
+name: notice   # 项目名:决定卷前缀(notice_notice-data),避免与同名目录冲突
+
+services:
+  notice-server:
+    image: ghcr.io/i2534/notice:latest
+    # 想直接用本仓库构建(而不是拉取)时,注释掉上面的 image,启用下面的 build:
+    # build:
+    #   context: .
+    #   args:
+    #     VERSION: dev
+    container_name: notice-server
+    restart: unless-stopped
+    ports:
+      - "${HTTP_PORT:-9090}:9090"      # HTTP / Webhook / Web 控制台
+      - "${MQTT_TCP_PORT:-9091}:9091"  # MQTT over TCP
+      - "${MQTT_WS_PORT:-9092}:9092"   # MQTT over WebSocket
+    environment:
+      # 必填:留空则每次启动随机生成 token,客户端无法稳定连接
+      AUTH_TOKEN: "${AUTH_TOKEN:?请先设置 AUTH_TOKEN(见 .env.example)}"
+      HTTP_PORT: "9090"
+      # 镜像不内置 config.yaml,代码默认 log.file_path=""(不写文件日志);显式指定才会落盘。
+      # 生成的文件名带日期: logs/server-YYYY-MM-DD.log(日志落在容器 /app/logs,命名卷或 bind mount 皆可)
+      LOG_FILE_PATH: "logs/server.log"
+      # 生产建议显式配置受信代理,否则限流所取客户端 IP 可被 XFF 伪造(详见 config.example.yaml §rate_limit.trust_proxy)
+      # RATE_LIMIT_TRUST_PROXY_ENABLED: "true"
+      # RATE_LIMIT_TRUST_PROXY_CIDRS: "10.0.0.0/8"
+    volumes:
+      - notice-data:/app/data     # 消息/会话/资源持久化(含 audit.pepper)
+      - notice-logs:/app/logs
+      # 想把数据放到宿主机目录(项目里)就改成 bind mount:
+      #   - ./data:/app/data
+      #   - ./logs:/app/logs
+      # ⚠️ bind mount 必须同时解决属主:镜像以 uid 1000(notice) 运行,而宿主目录属主通常不是 1000
+      #    (服务器/群晖常见 root;rootless Docker 因 /etc/subuid 映射实际是 101000),
+      #    否则 data 不可写 → 进程退出 1 → restart 无限重启,日志报:
+      #      "mkdir data/resources: permission denied"
+      #    最省事:加一行  user: "0:0"  (容器内以 root 运行,./data 内文件属主为 root)
+      #    想保持非 root:把宿主目录 chown 给容器实际使用的 uid(rootless 本机为 101000)
+      # - ./config.yaml:/app/config.yaml:ro   # 需要完整配置时启用
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9090/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  notice-data:
+  notice-logs:

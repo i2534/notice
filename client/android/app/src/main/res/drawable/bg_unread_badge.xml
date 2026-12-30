@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 未读数字角标: 18dp 高 圆角 9dp 胶囊, 蓝底 @color/colorUnread, 白字(mockup-b .conv .cm .n) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/colorUnread"/>
+    <corners android:radius="9dp"/>
+</shape>

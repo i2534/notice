@@ -1,0 +1,72 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="@dimen/spacing_s"
+    android:paddingEnd="@dimen/spacing_s"
+    android:paddingTop="@dimen/bubble_vgap"
+    android:paddingBottom="@dimen/bubble_vgap">
+  <!-- 气泡容器:默认靠左(收到);ConversationAdapter 按 isOutgoing 把 gravity 切到 END(本机靠右)。
+       背景色(灰泡 bubbleThem / 蓝泡 bubbleMe)+ 圆角 radius_md + 1dp 描边 + maxWidth 88% 屏宽由 adapter
+       以 GradientDrawable 代码设置(mockup .msg/.msg.me)。 -->
+  <LinearLayout
+      android:id="@+id/bubble"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:paddingStart="@dimen/spacing_s"
+      android:paddingTop="@dimen/msg_card_vpad"
+      android:paddingEnd="@dimen/spacing_s"
+      android:paddingBottom="@dimen/msg_card_vpad">
+    <!-- 标题行(mockup .msg .mt): 标题(text_s bold)+ 状态 badge(text_xs)同行, 与正文间距 spacing_2xs -->
+    <LinearLayout
+        android:id="@+id/bubbleTitleRow"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="3dp">
+      <TextView
+          android:id="@+id/bubbleTitle"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:textSize="@dimen/text_s"
+          android:textStyle="bold"
+          android:textColor="@color/onSurface"
+          android:visibility="gone"/>
+      <TextView
+          android:id="@+id/bubbleBadge"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginStart="@dimen/spacing_xs"
+          android:paddingLeft="@dimen/spacing_2xs"
+          android:paddingRight="@dimen/spacing_2xs"
+          android:paddingTop="1dp"
+          android:paddingBottom="1dp"
+          android:textSize="@dimen/text_xs"
+          android:textColor="@color/textSecondary"
+          android:visibility="gone"/>
+    </LinearLayout>
+    <!-- 正文容器(A2-3):折叠由 setCollapseToLines 按形态分两路
+         (单一文本段 = 该 TextView 的 maxLines 行盒边界截断;多段 = 容器夹高度, **未修**);
+         样式由 DesignMarkdownTheme + 容器代码提供
+         (setTextSize(text_m) / setLineSpacing(mult=1, add=目标−自然), 目标 = 1.5 × 字号)。
+         (原注释「折叠改容器高度裁剪」自 2026-09-25 R6+R2 后反向失真 —— 气泡走的是 maxLines 单段路径。)
+         ⚠ R1(2026-09-26):折叠提示**不在这里加 View** —— 气泡容器是 wrap_content,且折叠这一件事不必
+         再往容器里加 View;遮罩由 CollapseFade.applyToBody 画在正文自己的 foreground 上(测量零参与、
+         绘制在子 View 之后),末端色按 isOutgoing 取 bubbleMe/bubbleThem。
+         注:气泡的直接子 View 一律不得用 match_parent —— 仅当**全部**直接子都是 match_parent 时
+         wrap_content 容器才会被撑到可用整宽,该结构约束由 CollapseFadeTest 的结构断言守卫。 -->
+    <com.notice.android.ui.markdown.MessageBodyView
+        android:id="@+id/bubbleBody"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+    <TextView
+        android:id="@+id/bubbleMeta"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_2xs"
+        android:textSize="@dimen/bubble_meta_text"
+        android:gravity="end"
+        android:textColor="@color/textSecondary"/>
+  </LinearLayout>
+</FrameLayout>

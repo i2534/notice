@@ -1,0 +1,130 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>U7 发送栏展开/收起 · 草图 v2</title><style>
+*{box-sizing:border-box}body{margin:0;padding:20px 24px;background:#dfe3e8;font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;color:#1c1f26}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:14px;margin:22px 0 10px;color:#1565c0}
+.sub{font-size:12.5px;color:#5b6570;margin-bottom:6px}
+.flow{display:flex;align-items:center;gap:0;background:#fff;border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px rgba(20,30,50,.1)}
+.state{width:230px;border:2px solid #1565c0;border-radius:12px;padding:10px 12px;text-align:center}
+.state.off{border-color:#9aa4af}.state .n{font-size:13px;font-weight:700}.state .d{font-size:11.5px;color:#6b7280;margin-top:3px}
+.arrowbox{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 12px}
+.trigger{font-size:11.5px;background:#eef2f7;border:1px solid #e6e9ee;border-radius:8px;padding:3px 8px;color:#1c1f26}
+.trigger.up{background:#e8f5ec;border-color:#cfe9d8;color:#1b7f3b}
+.arrow{font-size:20px;color:#1565c0;line-height:1}
+.legend{margin-top:10px;font-size:12px;color:#4a5460;background:#fff;border-radius:12px;padding:12px 16px;box-shadow:0 1px 3px rgba(20,30,50,.1)}
+.legend b{color:#1c1f26}.legend .warn{color:#c2410c}
+.row{display:flex;gap:18px;align-items:flex-start}
+.wrap{display:flex;flex-direction:column;align-items:center}
+.phone{width:300px;border-radius:28px;background:#0b0e13;padding:9px;box-shadow:0 16px 36px rgba(0,0,0,.25)}
+.screen{width:100%;height:620px;border-radius:21px;background:#fff;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.head{display:flex;align-items:center;gap:7px;padding:9px 12px 5px}
+.logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#1565c0,#1e88e5);display:flex;align-items:center;justify-content:center}
+.title{font-size:15px;font-weight:700;letter-spacing:1px;flex:1}
+.conn{display:flex;align-items:center;gap:4px;font-size:10.5px;color:#16a34a;background:#eef2f7;border:1px solid #e6e9ee;padding:2px 7px;border-radius:10px}
+.dot{width:5px;height:5px;border-radius:50%;background:#16a34a}
+.unread{background:#1565c0;color:#fff;font-size:10.5px;font-weight:700;min-width:17px;height:17px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.gear{width:28px;height:28px;border-radius:8px;background:#eef1f4;display:flex;align-items:center;justify-content:center;font-size:13px}
+.head2{display:flex;align-items:center;gap:7px;padding:2px 12px 7px;border-bottom:1px solid #e6e9ee}
+.seg{display:flex;background:#eef1f4;border-radius:9px;padding:2px}.seg span{font-size:11px;padding:3px 8px;border-radius:7px;color:#6b7280}
+.seg span.on{background:#fff;color:#1565c0;font-weight:700}
+.list{flex:1;background:#f2f4f7;padding:6px 9px;overflow:hidden}
+.msg{background:#fff;border:1px solid #e6e9ee;border-radius:11px;padding:8px 10px;margin-bottom:6px}
+.mt{display:flex;align-items:center;gap:6px;font-size:12px}.topic{font-size:9.5px;color:#6b7280;background:#eceef1;padding:1px 5px;border-radius:5px;margin-left:auto}
+.body{font-size:12px;color:#3d444d;margin-top:4px;line-height:1.5}.body code{background:#eceef1;border-radius:4px;padding:1px 4px;font-size:11px}
+.time{font-size:10px;color:#9aa4af;margin-top:4px}
+.sendbar{background:#fff;position:relative}
+.grabwrap{display:flex;justify-content:center;padding:6px 0 4px}.grabber{width:36px;height:4px;border-radius:2px;background:#c8ced6}
+.sep{height:1px;background:#e6e9ee}.target{background:#f7f8fa;color:#6b7280;font-size:11px;padding:6px 16px}
+.composer{display:flex;align-items:center;gap:7px;padding:9px 11px}
+.plus{width:34px;height:34px;border-radius:50%;background:#eef1f4;color:#1565c0;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
+.inp{flex:1;border:1px solid #e6e9ee;border-radius:17px;padding:7px 12px;font-size:12px;color:#9aa4af;background:#eef1f4}
+.send{background:#1565c0;color:#fff;border-radius:17px;padding:7px 15px;font-size:12px;font-weight:600;flex:none}
+.barnote{position:absolute;left:0;right:0;bottom:-1px;transform:translateY(100%);font-size:10px;color:#1565c0;text-align:center;background:rgba(238,242,247,.9);padding:2px}
+.fab{position:absolute;right:14px;bottom:16px;width:44px;height:44px;border-radius:50%;background:#eef1f4;box-shadow:0 4px 12px rgba(20,30,50,.18);display:flex;align-items:center;justify-content:center}
+.dlist{flex:1;background:#fff;padding:7px 11px;display:flex;flex-direction:column;gap:7px}
+.head3,.dhead2{display:flex;align-items:center;gap:7px;padding:6px 12px 7px;border-bottom:1px solid #e6e9ee}
+.back{width:26px;height:26px;border-radius:8px;background:#eef1f4;display:flex;align-items:center;justify-content:center;font-size:15px}
+.dtitle{font-size:13px;font-weight:700}
+.bub{max-width:82%;border-radius:11px;padding:7px 10px;font-size:12px;line-height:1.5}
+.bub.them{background:#f7f8fa;border:1px solid #e2e5ea;align-self:flex-start}
+.bub.me{background:#e3f0ff;border:1px solid #c5dcf7;align-self:flex-end}
+.detailcard{flex:1;background:#f2f4f7;padding:9px 11px}
+.detailcard .mt{background:#fff;border:1px solid #e6e9ee;border-radius:11px 11px 0 0;padding:8px 10px}
+.badge{font-size:9.5px;background:#eceef1;color:#6b7280;padding:1px 5px;border-radius:5px}
+.time2{font-size:9.5px;color:#9aa4af;margin-left:auto}
+.detailcard h3{margin:0;background:#fff;padding:0 10px;font-size:13px}
+.detailcard .body{background:#fff;margin:0;padding:5px 10px 9px;border-radius:0 0 11px 11px}
+.cap{margin-top:8px;font-size:11.5px;color:#3d444d;text-align:center;font-weight:600}
+.cap.new{color:#1565c0}
+</style></head><body>
+<h1>U7 · 发送/回复框 展开与收起 — 草图 v2</h1>
+<div class="sub">裁定：消息详情常驻；主界面(单列表)与会话详情默认收起为右下角圆钮（<b>灰底蓝图标</b>）；点圆钮只展开、不弹键盘；<b>发送成功后自动收起</b>。</div>
+
+<h2>① 状态流转</h2>
+<div class="flow">
+  <div class="state off"><div class="n">收起态</div><div class="d">列表满屏 + 右下圆钮<br>（消息详情不参与此状态）</div></div>
+  <div class="arrowbox"><span class="trigger up">点圆钮</span><span class="arrow">→</span></div>
+  <div class="state"><div class="n">展开态</div><div class="d">抓手条 + 发送到行 + 输入框 + 发送<br>（<b>不自动弹键盘</b>）</div></div>
+  <div class="arrowbox"><span class="arrow">←</span>
+    <span class="trigger">返回键</span><span class="trigger">点抓手条</span><span class="trigger">点列表空白</span><span class="trigger">发送成功</span>
+  </div>
+</div>
+<div class="legend">
+  <b>返回键是两级语义</b>：主界面展开态按返回 → 只收起（<b>不退出 App</b>）；会话详情展开态按返回 → 只收起（<b>不关详情</b>）；再按一次才走各自的默认行为。<br>
+  <b>草稿与「发送到」目标保留</b>：收起只是 <code>visibility=GONE</code>，输入框文字与当前目标留在内存，再展开原样恢复——<b>绝不清空</b>。<br>
+  <span class="warn">⚠ 发送失败时保持展开</span>：现状是"成功才清空、失败保留输入 + Toast"，自动收起必须挂在成功分支；否则失败时 Toast 一闪、输入框消失，用户会以为消息丢了。<br>
+  <b>不做滚动收起</b>：用户会边翻历史边打字，滚动触发会打断输入且易误触。
+</div>
+
+<h2>② 三屏两态（②③④ 为本次改动，⑤ 为现状对照）</h2>
+<div class="row">
+  <div class="wrap"><div class="phone"><div class="screen">
+  <div class="head"><div class="logo"><svg width="20" height="16.7" viewBox="0 0 24 20"><g transform="translate(-3.4286,-6.2857) scale(0.285714)"><path d="M26.43,52.86 A28,28 0 0 1 30.79,32.34" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M81.57,52.86 A28,28 0 0 0 77.21,32.34" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M19.53,54.08 A35,35 0 0 1 24.98,28.43" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M88.47,54.08 A35,35 0 0 0 83.02,28.43" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M12.64,55.29 A42,42 0 0 1 19.18,24.51" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M95.36,55.29 A42,42 0 0 0 88.82,24.51" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><g transform="rotate(6 54 55)"><path d="M34.65,60.00 a9.6,25 0 1,0 19.20,0 a9.6,25 0 1,0 -19.20,0 Z" fill="#fff"/></g><g transform="rotate(-6 54 55)"><path d="M54.15,60.00 a9.6,25 0 1,0 19.20,0 a9.6,25 0 1,0 -19.20,0 Z" fill="#fff"/></g><path d="M48.60,27.50 a5.4,5.4 0 1,0 10.80,0 a5.4,5.4 0 1,0 -10.80,0 Z" fill="#fff"/><path d="M43.40,25.40 a3.5,3.5 0 1,0 7.00,0 a3.5,3.5 0 1,0 -7.00,0 Z" fill="#fff"/><path d="M57.60,25.40 a3.5,3.5 0 1,0 7.00,0 a3.5,3.5 0 1,0 -7.00,0 Z" fill="#fff"/><path d="M34.65,60.00 a9.6,25 0 1,0 19.20,0 a9.6,25 0 1,0 -19.20,0 Z" fill="#fff"/><path d="M54.15,60.00 a9.6,25 0 1,0 19.20,0 a9.6,25 0 1,0 -19.20,0 Z" fill="#fff"/></g></svg></div>
+  <div class="title">知了</div><div class="conn"><span class="dot"></span>已连接</div><div class="unread">3</div><div class="gear">⚙️</div></div>
+  <div class="head2"><div class="seg"><span class="on">会话列表</span><span>单列表</span></div><div class="seg"><span class="on">全部</span><span>未读</span></div></div>
+  <div class="list">
+  <div class="msg"><div class="mt"><b>部署完成</b><span class="topic">notice/deploy</span></div><div class="body">v1.0.2 已发布到 <code>prod</code>,三平台产物校验通过。</div><div class="time">2 分钟前</div></div>
+  <div class="msg"><div class="mt"><b>磁盘告警</b><span class="topic">notice/alert</span></div><div class="body">节点 10.99.4.8 <code>/data</code> 使用率 87%,请关注。</div><div class="time">18 分钟前</div></div>
+  <div class="msg"><div class="mt"><b>值班交接</b><span class="topic">notice/duty</span></div><div class="body">夜班已交接给 @zhengleilei,遗留 2 个工单。</div><div class="time">1 小时前</div></div></div><div class="fab soft"><svg width="22" height="22" viewBox="0 0 20 20"><path d="M10,4.6c-4.1,0-7.4,2.7-7.4,6.1 0,1.9 1,3.6 2.7,4.7v2.6l2.9-1.7c0.6,0.1 1.2,0.2 1.8,0.2 4.1,0 7.4-2.7 7.4-6.1S14.1,4.6 10,4.6z" fill="#1565c0"/></svg></div></div></div><div class="cap new">② 主界面(单列表) · 收起态</div></div>
+  <div class="wrap"><div class="phone"><div class="screen">
+  <div class="head"><div class="logo"><svg width="20" height="16.7" viewBox="0 0 24 20"><g transform="translate(-3.4286,-6.2857) scale(0.285714)"><path d="M26.43,52.86 A28,28 0 0 1 30.79,32.34" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M81.57,52.86 A28,28 0 0 0 77.21,32.34" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M19.53,54.08 A35,35 0 0 1 24.98,28.43" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M88.47,54.08 A35,35 0 0 0 83.02,28.43" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M12.64,55.29 A42,42 0 0 1 19.18,24.51" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M95.36,55.29 A42,42 0 0 0 88.82,24.51" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><g transform="rotate(6 54 55)"><path d="M34.65,60.00 a9.6,25 0 1,0 19.20,0 a9.6,25 0 1,0 -19.20,0 Z" fill="#fff"/></g><g transform="rotate(-6 54 55)"><path d="M54.15,60.00 a9.6,25 0 1,0 19.20,0 a9.6,25 0 1,0 -19.20,0 Z" fill="#fff"/></g><path d="M48.60,27.50 a5.4,5.4 0 1,0 10.80,0 a5.4,5.4 0 1,0 -10.80,0 Z" fill="#fff"/><path d="M43.40,25.40 a3.5,3.5 0 1,0 7.00,0 a3.5,3.5 0 1,0 -7.00,0 Z" fill="#fff"/><path d="M57.60,25.40 a3.5,3.5 0 1,0 7.00,0 a3.5,3.5 0 1,0 -7.00,0 Z" fill="#fff"/><path d="M34.65,60.00 a9.6,25 0 1,0 19.20,0 a9.6,25 0 1,0 -19.20,0 Z" fill="#fff"/><path d="M54.15,60.00 a9.6,25 0 1,0 19.20,0 a9.6,25 0 1,0 -19.20,0 Z" fill="#fff"/></g></svg></div>
+  <div class="title">知了</div><div class="conn"><span class="dot"></span>已连接</div><div class="unread">3</div><div class="gear">⚙️</div></div>
+  <div class="head2"><div class="seg"><span class="on">会话列表</span><span>单列表</span></div><div class="seg"><span class="on">全部</span><span>未读</span></div></div>
+  <div class="list">
+  <div class="msg"><div class="mt"><b>部署完成</b><span class="topic">notice/deploy</span></div><div class="body">v1.0.2 已发布到 <code>prod</code>,三平台产物校验通过。</div><div class="time">2 分钟前</div></div>
+  <div class="msg"><div class="mt"><b>磁盘告警</b><span class="topic">notice/alert</span></div><div class="body">节点 10.99.4.8 <code>/data</code> 使用率 87%,请关注。</div><div class="time">18 分钟前</div></div>
+  <div class="msg"><div class="mt"><b>值班交接</b><span class="topic">notice/duty</span></div><div class="body">夜班已交接给 @zhengleilei,遗留 2 个工单。</div><div class="time">1 小时前</div></div></div><div class="sendbar"><div class="grabwrap"><div class="grabber"></div></div><div class="sep"></div>
+  <div class="target">发送到: notice ▾</div><div class="sep"></div>
+  <div class="composer"><div class="plus">＋</div><div class="inp">回复…</div><div class="send">发送</div></div>
+  <div class="barnote">抓手条 = 显式收起入口；发送成功后自动收起</div></div></div></div><div class="cap new">③ 主界面(单列表) · 展开态</div></div>
+  <div class="wrap"><div class="phone"><div class="screen">
+  <div class="head"><div class="logo"><svg width="20" height="16.7" viewBox="0 0 24 20"><g transform="translate(-3.4286,-6.2857) scale(0.285714)"><path d="M26.43,52.86 A28,28 0 0 1 30.79,32.34" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M81.57,52.86 A28,28 0 0 0 77.21,32.34" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M19.53,54.08 A35,35 0 0 1 24.98,28.43" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M88.47,54.08 A35,35 0 0 0 83.02,28.43" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M12.64,55.29 A42,42 0 0 1 19.18,24.51" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M95.36,55.29 A42,42 0 0 0 88.82,24.51" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><g transform="rotate(6 54 55)"><path d="M34.65,60.00 a9.6,25 0 1,0 19.20,0 a9.6,25 0 1,0 -19.20,0 Z" fill="#fff"/></g><g transform="rotate(-6 54 55)"><path d="M54.15,60.00 a9.6,25 0 1,0 19.20,0 a9.6,25 0 1,0 -19.20,0 Z" fill="#fff"/></g><path d="M48.60,27.50 a5.4,5.4 0 1,0 10.80,0 a5.4,5.4 0 1,0 -10.80,0 Z" fill="#fff"/><path d="M43.40,25.40 a3.5,3.5 0 1,0 7.00,0 a3.5,3.5 0 1,0 -7.00,0 Z" fill="#fff"/><path d="M57.60,25.40 a3.5,3.5 0 1,0 7.00,0 a3.5,3.5 0 1,0 -7.00,0 Z" fill="#fff"/><path d="M34.65,60.00 a9.6,25 0 1,0 19.20,0 a9.6,25 0 1,0 -19.20,0 Z" fill="#fff"/><path d="M54.15,60.00 a9.6,25 0 1,0 19.20,0 a9.6,25 0 1,0 -19.20,0 Z" fill="#fff"/></g></svg></div>
+  <div class="title">知了</div><div class="conn"><span class="dot"></span>已连接</div><div class="unread">3</div><div class="gear">⚙️</div></div>
+  <div class="head2"><div class="seg"><span class="on">会话列表</span><span>单列表</span></div><div class="seg"><span class="on">全部</span><span>未读</span></div></div>
+  <div class="dlist"><div class="head3"><span class="back">‹</span><span class="dtitle">notice/deploy</span></div>
+  <div class="bub them">v1.0.2 已发布到 prod,三平台产物校验通过。</div>
+  <div class="bub me">收到,我看下 APK 体积变化</div>
+  <div class="bub them">R8 之后 18.79MB → 4.06MB</div></div><div class="fab soft"><svg width="22" height="22" viewBox="0 0 20 20"><path d="M10,4.6c-4.1,0-7.4,2.7-7.4,6.1 0,1.9 1,3.6 2.7,4.7v2.6l2.9-1.7c0.6,0.1 1.2,0.2 1.8,0.2 4.1,0 7.4-2.7 7.4-6.1S14.1,4.6 10,4.6z" fill="#1565c0"/></svg></div></div></div><div class="cap new">④ 会话详情 · 收起态</div></div>
+  <div class="wrap"><div class="phone"><div class="screen">
+  <div class="head"><div class="logo"><svg width="20" height="16.7" viewBox="0 0 24 20"><g transform="translate(-3.4286,-6.2857) scale(0.285714)"><path d="M26.43,52.86 A28,28 0 0 1 30.79,32.34" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M81.57,52.86 A28,28 0 0 0 77.21,32.34" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M19.53,54.08 A35,35 0 0 1 24.98,28.43" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M88.47,54.08 A35,35 0 0 0 83.02,28.43" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M12.64,55.29 A42,42 0 0 1 19.18,24.51" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M95.36,55.29 A42,42 0 0 0 88.82,24.51" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><g transform="rotate(6 54 55)"><path d="M34.65,60.00 a9.6,25 0 1,0 19.20,0 a9.6,25 0 1,0 -19.20,0 Z" fill="#fff"/></g><g transform="rotate(-6 54 55)"><path d="M54.15,60.00 a9.6,25 0 1,0 19.20,0 a9.6,25 0 1,0 -19.20,0 Z" fill="#fff"/></g><path d="M48.60,27.50 a5.4,5.4 0 1,0 10.80,0 a5.4,5.4 0 1,0 -10.80,0 Z" fill="#fff"/><path d="M43.40,25.40 a3.5,3.5 0 1,0 7.00,0 a3.5,3.5 0 1,0 -7.00,0 Z" fill="#fff"/><path d="M57.60,25.40 a3.5,3.5 0 1,0 7.00,0 a3.5,3.5 0 1,0 -7.00,0 Z" fill="#fff"/><path d="M34.65,60.00 a9.6,25 0 1,0 19.20,0 a9.6,25 0 1,0 -19.20,0 Z" fill="#fff"/><path d="M54.15,60.00 a9.6,25 0 1,0 19.20,0 a9.6,25 0 1,0 -19.20,0 Z" fill="#fff"/></g></svg></div>
+  <div class="title">知了</div><div class="conn"><span class="dot"></span>已连接</div><div class="unread">3</div><div class="gear">⚙️</div></div>
+  <div class="head2"><div class="seg"><span class="on">会话列表</span><span>单列表</span></div><div class="seg"><span class="on">全部</span><span>未读</span></div></div>
+  <div class="dlist"><div class="head3"><span class="back">‹</span><span class="dtitle">notice/deploy</span></div>
+  <div class="bub them">v1.0.2 已发布到 prod,三平台产物校验通过。</div>
+  <div class="bub me">收到,我看下 APK 体积变化</div>
+  <div class="bub them">R8 之后 18.79MB → 4.06MB</div></div><div class="sendbar"><div class="grabwrap"><div class="grabber"></div></div><div class="sep"></div>
+  <div class="target">发送到: notice ▾</div><div class="sep"></div>
+  <div class="composer"><div class="plus">＋</div><div class="inp">回复…</div><div class="send">发送</div></div>
+  <div class="barnote">返回键先收起、再按才关详情</div></div></div></div><div class="cap new">⑤ 会话详情 · 展开态</div></div>
+  <div class="wrap"><div class="phone"><div class="screen">
+  <div class="head"><div class="logo"><svg width="20" height="16.7" viewBox="0 0 24 20"><g transform="translate(-3.4286,-6.2857) scale(0.285714)"><path d="M26.43,52.86 A28,28 0 0 1 30.79,32.34" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M81.57,52.86 A28,28 0 0 0 77.21,32.34" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M19.53,54.08 A35,35 0 0 1 24.98,28.43" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M88.47,54.08 A35,35 0 0 0 83.02,28.43" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M12.64,55.29 A42,42 0 0 1 19.18,24.51" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M95.36,55.29 A42,42 0 0 0 88.82,24.51" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><g transform="rotate(6 54 55)"><path d="M34.65,60.00 a9.6,25 0 1,0 19.20,0 a9.6,25 0 1,0 -19.20,0 Z" fill="#fff"/></g><g transform="rotate(-6 54 55)"><path d="M54.15,60.00 a9.6,25 0 1,0 19.20,0 a9.6,25 0 1,0 -19.20,0 Z" fill="#fff"/></g><path d="M48.60,27.50 a5.4,5.4 0 1,0 10.80,0 a5.4,5.4 0 1,0 -10.80,0 Z" fill="#fff"/><path d="M43.40,25.40 a3.5,3.5 0 1,0 7.00,0 a3.5,3.5 0 1,0 -7.00,0 Z" fill="#fff"/><path d="M57.60,25.40 a3.5,3.5 0 1,0 7.00,0 a3.5,3.5 0 1,0 -7.00,0 Z" fill="#fff"/><path d="M34.65,60.00 a9.6,25 0 1,0 19.20,0 a9.6,25 0 1,0 -19.20,0 Z" fill="#fff"/><path d="M54.15,60.00 a9.6,25 0 1,0 19.20,0 a9.6,25 0 1,0 -19.20,0 Z" fill="#fff"/></g></svg></div>
+  <div class="title">知了</div><div class="conn"><span class="dot"></span>已连接</div><div class="unread">3</div><div class="gear">⚙️</div></div>
+  <div class="head2"><div class="seg"><span class="on">会话列表</span><span>单列表</span></div><div class="seg"><span class="on">全部</span><span>未读</span></div></div>
+  <div class="dhead2"><span class="back">‹</span><span class="dtitle">消息详情</span></div>
+  <div class="detailcard"><div class="mt"><span class="badge">主题</span><b>notice/deploy</b><span class="time2">2026-09-24 17:41</span></div>
+  <h3>部署完成</h3><div class="body">v1.0.2 已发布到 <code>prod</code>,三平台产物校验通过。</div>
+  <div class="body">· CLI: win/linux/mac<br>· Android: release APK 4.06MB</div></div>
+  <div class="sendbar"><div class="grabwrap"><div class="grabber"></div></div><div class="sep"></div>
+  <div class="target">发送到: notice ▾</div><div class="sep"></div>
+  <div class="composer"><div class="plus">＋</div><div class="inp">回复…</div><div class="send">回复</div></div>
+  </div></div></div><div class="cap ">⑥ 消息详情 · 常驻(不变)</div></div>
+</div>
+</body></html>

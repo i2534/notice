@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 设计稿 .img 的渐变色是字面量(#cfe0f5 -> #e7d8f5),不随主题变化 -->
+    <color name="md_img_from">#CFE0F5</color>
+    <color name="md_img_to">#E7D8F5</color>
+</resources>

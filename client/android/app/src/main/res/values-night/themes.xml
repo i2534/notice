@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- G8 深色: 只覆盖"系统栏图标明暗"两项, 其余主题项继承 Theme.NoticeSpike.Base,
+         避免同 name style 被整体替换导致深色下 color*/windowBackground 回落 AppCompat 默认值。 -->
+    <style name="Theme.NoticeSpike" parent="Theme.NoticeSpike.Base">
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

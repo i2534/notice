@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- V1 顶栏 logo: 蓝渐变方块(圆角 8dp), 对照 mockup-b .head .logo
+     linear-gradient(135deg, #1565C0, #1E88E5) 左上→右下;
+     Android gradient 0=左→右、90=下→上, angle=135 实际为右下→左上(与 CSS 相反),
+     取 angle=315(即 -45, 左上→右下)对齐 CSS 135deg。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="315"
+        android:startColor="#1565C0"
+        android:endColor="#1E88E5"
+        android:type="linear"/>
+    <corners android:radius="@dimen/radius_sm"/>
+</shape>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notice Android — UI 设计草稿</title>
+<style>
+  :root{
+    --bg:#f2f4f7; --card:#fff; --ink:#1c1f26; --mut:#6b7280;
+    --line:#e6e9ee; --brand:#1565c0; --green:#16a34a; --red:#dc2626;
+    --unread:#1565c0; --chip:#eef2f7;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#dfe3e8;font-family:-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);
+    display:flex;gap:24px;justify-content:center;align-items:flex-start;padding:28px;min-height:100vh;}
+  .stage{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;}
+  .phone{width:390px;border-radius:34px;background:#0b0e13;padding:12px;box-shadow:0 24px 60px rgba(0,0,0,.28);}
+  .screen{width:100%;border-radius:26px;background:var(--card);overflow:hidden;height:780px;display:flex;flex-direction:column;position:relative;background:#fff;}
+  .status{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;font-size:12px;color:#111;background:#fff;}
+  .status .st{font-weight:600;}
+  .head{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);background:#fff;}
+  .head .logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#1565c0,#1e88e5);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;}
+  .head .tt{flex:1;font-size:16px;font-weight:700;}
+  .head .conn{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--green);background:#e8f7ed;border:1px solid #bfe8cf;padding:3px 9px;border-radius:12px;}
+  .head .conn .dot{width:7px;height:7px;border-radius:50%;background:var(--green);}
+  .head .conn.off{color:#7c8794;background:#eef1f4;border-color:#dbe1e7;}
+  .head .conn.off .dot{background:#9aa4af;}
+  .head .unread{background:#1565c0;color:#fff;font-size:12px;font-weight:700;min-width:20px;height:20px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 6px;}
+  .head .gear{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;background:#f1f3f7;cursor:pointer;user-select:none;}
+  .head .gear:hover{background:#e6e9ee;}
+  /* views */
+  .body{flex:1;overflow:hidden;position:relative;background:var(--bg);}
+  .view{position:absolute;inset:0;display:none;flex-direction:column;}
+  .view.on{display:flex;}
+  /* list */
+  .list{padding:12px 12px 70px;overflow:auto;display:flex;flex-direction:column;gap:10px;}
+  .msg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;position:relative;}
+  .msg.self{border-left:3px solid var(--green);}
+  .msg.unread{box-shadow:inset 3px 0 0 var(--unread);}
+  .msg .top{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+  .msg .title{font-size:15px;font-weight:700;flex:1;}
+  .msg .badge{font-size:11px;color:#fff;background:var(--green);padding:1px 6px;border-radius:8px;}
+  .msg .meta{font-size:11px;color:var(--mut);display:flex;gap:8px;align-items:center;}
+  .msg .md{font-size:14px;line-height:1.5;color:#2b2f36;margin-top:6px;}
+  .msg .md b{font-weight:700;}
+  .msg .md code{background:#f0f1f4;border-radius:4px;padding:1px 4px;font-family:ui-monospace,monospace;font-size:12.5px;}
+  .msg .md a{color:#1565c0;}
+  .msg .md .quote{border-left:3px solid #cdd5e0;padding-left:8px;color:var(--mut);}
+  .msg .md .img{height:92px;border-radius:10px;background:linear-gradient(135deg,#cfe0f5,#e7d8f5);display:flex;align-items:center;justify-content:center;color:#7c8794;font-size:12px;margin-top:8px;}
+  /* newest-on-top hint */
+  .newest{display:flex;align-items:center;gap:8px;padding:6px 14px;font-size:11px;color:var(--mut);background:#eef1f4;}
+  .newest .arrow{font-size:12px;color:#9aa4af;}
+  /* composer */
+  .composer{position:relative;display:flex;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid var(--line);flex:none;}
+  .composer .add{width:40px;height:40px;border-radius:50%;background:#f1f3f7;border:none;font-size:20px;color:var(--brand);cursor:pointer;flex:none;}
+  .composer .inp{flex:1;border:1px solid var(--line);border-radius:20px;padding:9px 14px;font-size:14px;background:#f7f8fa;outline:none;}
+  .composer .send{background:var(--brand);color:#fff;border:none;border-radius:20px;padding:9px 18px;font-size:14px;font-weight:600;cursor:pointer;flex:none;}
+  /* attach tray (future file/audio/photo) */
+  .tray{display:none;gap:12px;padding:12px;background:#f7f8fa;border-top:1px solid var(--line);flex:none;}
+  .tray.on{display:flex;}
+  .tray .item{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:var(--mut);}
+  .tray .item .ic{width:46px;height:46px;border-radius:12px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:20px;}
+  .tray .item.later .ic{opacity:.5;cursor:not-allowed;}
+  /* settings hdr */
+  .shead{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);background:#fff;}
+  .shead .back{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;background:#f1f3f7;cursor:pointer;}
+  .shead .tt{font-size:16px;font-weight:700;}
+  .sbody{overflow:auto;padding-bottom:20px;}
+  .sect{padding:14px 16px 6px;font-size:12px;color:var(--mut);}
+  .card{border:1px solid var(--line);border-radius:14px;margin:0 12px 10px;overflow:hidden;background:#fff;}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--line);}
+  .row:first-child{border-top:none;}
+  .row .ic{width:30px;height:30px;border-radius:8px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-size:15px;flex:none;}
+  .row .tt{flex:1;}
+  .row .tt .t{font-size:14px;font-weight:600;}
+  .row .tt .d{font-size:12px;color:var(--mut);margin-top:2px;}
+  .row .chev{color:#b3bcc6;font-size:16px;}
+  .row .sw{width:44px;height:26px;border-radius:13px;background:#cbd3dc;position:relative;}
+  .row .sw.on{background:var(--green);}
+  .row .sw .kn{width:22px;height:22px;border-radius:50%;background:#fff;position:absolute;top:2px;left:2px;transition:.15s;}
+  .row .sw.on .kn{left:20px;}
+  .foot{padding:10px 16px;font-size:11px;color:#9aa4af;}
+  .legend{max-width:460px;}
+  .legend h3{font-size:16px;margin:0 0 8px;}
+  .legend p{font-size:13px;color:#444;line-height:1.6;margin:0 0 12px;}
+  .legend ul{margin:0;padding-left:18px;font-size:13px;line-height:1.7;color:#444;}
+  .legend .tag{display:inline-block;background:#eef2f7;border-radius:6px;padding:1px 6px;font-size:12px;color:#444;margin-right:4px;}
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <div class="phone">
+    <div class="screen">
+      <div class="status"><span class="st">9:41</span><span>5G&nbsp;&nbsp;🔋100%</span></div>
+
+      <!-- header -->
+      <div class="head">
+        <div class="logo">N</div>
+        <div class="tt">Notice</div>
+        <div class="conn"><span class="dot"></span>已连接</div>
+        <div class="unread">3</div>
+        <div class="gear" data-nav="settings" title="设置">⚙️</div>
+      </div>
+
+      <div class="body">
+
+        <!-- HOME (消息流) -->
+        <div class="view on" id="home">
+          <div class="newest"><span class="arrow">▼</span> 最新在最下 · 发送后消息紧跟输入框</div>
+          <div class="list">
+            <div class="msg">
+              <div class="top"><div class="title">历史补洞</div></div>
+              <div class="meta">notice/alert · 昨天 09:12</div>
+              <div class="md">已补入 24h 内的离线消息（历史同步）。</div>
+            </div>
+            <div class="msg">
+              <div class="top"><div class="title">发布会邀请</div></div>
+              <div class="meta">notice/events · 昨天 20:31</div>
+              <div class="md">下周三 <b>10:00</b> 线上发布会，点此<a href="#">查看议程</a>。<br><div class="img">🖼 图片占位（内容 Markdown 渲染）</div></div>
+            </div>
+            <div class="msg unread">
+              <div class="top"><div class="title">维护提醒</div></div>
+              <div class="meta">notice/ops · 5 分钟前</div>
+              <div class="md"><div class="quote">今晚 02:00–04:00 停机维护，期间消息可能延迟。</div></div>
+            </div>
+            <div class="msg unread">
+              <div class="top"><div class="title">安全公告：请更新客户端</div><span class="badge">[新]</span></div>
+              <div class="meta">notice/security · 刚刚</div>
+              <div class="md">发现 **客户端 0.1.0** 存在连接恢复问题，请升级后重启。<br><code>git pull origin master</code></div>
+            </div>
+            <div class="msg self">
+              <div class="top"><div class="title">我</div><span class="badge">已发送</span></div>
+              <div class="meta">notice/reply · 刚刚 · topic=notice/reply</div>
+              <div class="md">好的，已处理，谢谢。</div>
+            </div>
+          </div>
+          <!-- attach tray (future) -->
+          <div class="tray" id="tray">
+            <div class="item later"><span class="ic">📄</span>文件</div>
+            <div class="item later"><span class="ic">🎙</span>录音</div>
+            <div class="item later"><span class="ic">🖼</span>图片</div>
+          </div>
+          <!-- composer -->
+          <div class="composer">
+            <button class="add" id="addBtn" title="添加">＋</button>
+            <input class="inp" placeholder="输入要发送的内容…">
+            <button class="send">发送</button>
+          </div>
+        </div>
+
+        <!-- SETTINGS (独立页) -->
+        <div class="view" id="settings">
+          <div class="shead">
+            <span class="back" data-nav="home">‹</span>
+            <span class="tt">设置</span>
+          </div>
+          <div class="sbody">
+            <div class="sect">连接</div>
+            <div class="card">
+              <div class="row"><span class="ic">🖥</span><div class="tt"><div class="t">服务器</div><div class="d">127.0.0.1:9091 · 已配置</div></div><span class="chev">›</span></div>
+              <div class="row"><span class="ic">🔑</span><div class="tt"><div class="t">订阅主题</div><div class="d">notice/#</div></div><span class="chev">›</span></div>
+            </div>
+            <div class="sect">通知</div>
+            <div class="card">
+              <div class="row"><span class="ic">🔔</span><div class="tt"><div class="t">消息通知</div><div class="d">高优先级 · 响铃/震动</div></div><span class="sw on"><span class="kn"></span></span></div>
+              <div class="row"><span class="ic">🧹</span><div class="tt"><div class="t">只显示未读</div><div class="d">开启后列表默认只读未读</div></div><span class="sw"><span class="kn"></span></span></div>
+            </div>
+            <div class="sect">设备</div>
+            <div class="card">
+              <div class="row"><span class="ic">⚡</span><div class="tt"><div class="t">省电 / 自启引导</div><div class="d">华为/小米等需开自启&后台运行</div></div><span class="chev">›</span></div>
+              <div class="row"><span class="ic">📓</span><div class="tt"><div class="t">日志</div><div class="d">连接 / 心跳 / 补洞记录</div></div><span class="chev">›</span></div>
+              <div class="row"><span class="ic">🗑</span><div class="tt"><div class="t">清空消息记录</div><div class="d">本地 500 条</div></div><span class="chev">›</span></div>
+            </div>
+            <div class="foot">Notice Android · 设计草稿 v0</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <h3>UI 设计草稿说明（v0）</h3>
+    <p><span class="tag">主从</span>主界面是消息流；<b>设置改为顶栏齿轮 ⚙️ 单独进入</b>，push 进独立设置页（‹ 返回），不再占主界面、不再有底部 tab。</p>
+    <ul>
+      <li><b>最新在最下</b>：会话式语义（非公告流）。发送后消息紧跟输入框出现；未读、历史补洞按 timestamp 插到正确位置。</li>
+      <li><b>设置入口</b>：顶栏右侧 ⚙️ 按钮 → 单项进入；返回回到消息流。</li>
+      <li><b>发送栏可扩展</b>：左侧 <span class="tag">＋</span> 展开附件托盘，为 <b>文件 / 录音 / 图片</b> 预留（本期文本发送，附件项灰态占位、后续启用）。</li>
+      <li><b>消息卡片</b>：title / Markdown 正文 / 时间 / 来源 topic；本机发出标 [我]（绿左缘）；未读蓝色左缘。</li>
+    </ul>
+    <p style="margin-top:10px;">你可以：点右上 <b>⚙️</b> 进设置、点 <b>‹</b> 返回；点发送栏 <b>＋</b> 看附件托盘。告诉我哪块要改。</p>
+  </div>
+
+</div>
+<script>
+  const views = { home: document.getElementById('home'), settings: document.getElementById('settings') };
+  function nav(to){ Object.entries(views).forEach(([k,v])=>v.classList.toggle('on', k===to)); }
+  document.querySelectorAll('[data-nav]').forEach(el=>el.addEventListener('click',()=>nav(el.dataset.nav)));
+  const tray=document.getElementById('tray');
+  document.getElementById('addBtn').addEventListener('click',()=>tray.classList.toggle('on'));
+</script>
+</body>
+</html>

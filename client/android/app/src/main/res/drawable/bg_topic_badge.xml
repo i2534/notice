@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- G10 消息详情"主题"badge(mockup .msg .mt .b): 圆角 6dp + codebg 底 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/colorCodebg"/>
+    <corners android:radius="6dp"/>
+</shape>

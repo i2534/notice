@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 仅供测试定位用的 id(程序化构建的 View 需要显式 id 才能被 Espresso 选中) -->
+<resources>
+    <item name="notifySwitch" type="id"/>
+    <item name="autoConnectSwitch" type="id"/>
+</resources>

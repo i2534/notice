@@ -1,0 +1,46 @@
+# 构建上下文过滤:目标是把上下文压到"仅源码 + web/dist"级别。
+# 修改前实测上下文 1.69GB(主要是 web/node_modules 与 web/generated/wasm-target),
+# 过滤后约 2MB 量级,直接决定构建速度与镜像仓库传输成本。
+
+# --- 已编译的本地二进制 ---
+notice-server
+*.exe
+
+# --- 运行时数据/日志:绝不进镜像 ---
+# data/ 含 audit.pepper(审计 pepper)、badger 数据等敏感文件
+data/
+logs/
+*.log
+
+# --- 真实配置:不进构建上下文 ---
+# 镜像只内置脱敏模板 config.example.yaml;生产密钥一律用环境变量或运行时挂载。
+# 说明:server/config.yaml 目前仍被 git 跟踪且含真实 sign_secret,排除它可以
+# 保证它不会进入任何构建层(builder 层也不进)。
+config.yaml
+
+# --- 前端依赖与生成物 ---
+# 只有 web/dist 参与 main.go 的 //go:embed;node_modules 与 wasm 构建缓存(~219MB)不参与。
+web/node_modules/
+web/generated/
+web/.svelte-kit/
+web/playwright-report/
+web/test-results/
+web/.vitest-attachments/
+web/__screenshots__/
+
+# --- VCS / 编辑器 ---
+.git/
+.gitignore
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# --- Docker 自身 ---
+Dockerfile
+.dockerignore
+docker-compose.yml
+
+# --- 文档 ---
+README.md

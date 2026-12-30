@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- V6 设置页输入框背景(mockup .inp 同款): 圆角 20dp + colorChip 底(深色自动覆盖) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/colorChip"/>
+    <corners android:radius="20dp"/>
+</shape>

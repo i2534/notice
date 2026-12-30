@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- G3 自定义 topic 输入框(mockup .sheet .custom input): 圆角 10dp + softbg 底 + 1dp colorLine -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/colorSoftbg"/>
+    <corners android:radius="10dp"/>
+    <stroke android:width="1dp" android:color="@color/colorLine"/>
+</shape>

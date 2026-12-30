@@ -1,0 +1,78 @@
+# VSCode
+.vscode/
+# OpenCode
+.opencode/
+.sisyphus/
+.omo/
+# Reasonix
+/REASONIX.md
+.reasonix/
+# AGENTS
+AGENTS.md
+!client/AGENTS.md
+# CodeGraph
+.codegraph/
+
+# Server
+server/logs/
+server/data/
+server/notice-server
+server/.gocache/
+/data/
+
+# Android Client
+client/android/.gradle/
+client/android/.gradle-cache/
+client/android/.android/
+client/android/.kotlin/
+client/android/app/.gradle/
+client/android/*.keystore
+client/android/*.jks
+client/android/build/
+client/android/app/build/
+client/android/*.apk
+client/android/local.properties
+client/android/key*
+client/android/release.keystore
+!client/android/gradle/wrapper/gradle-wrapper.jar
+
+# Linux Client
+client/linux/notice-client
+
+# General
+*.log
+*.aab
+*.ap_
+*.dex
+*.local
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Kotlin
+*.kotlin_module
+
+# Vibe Coding
+vibe/
+
+# Node.js
+**/node_modules/*
+
+# Python
+__pycache__/
+*.egg-info/
+*.pyc
+.venv
+
+client/cli/target/
+
+# 本地 TLS 世界线测试脚本生成的私钥目录(勿提交)
+core/notice-mqtt/tests/.worldline/
+
+# git worktrees (superpowers)
+.worktrees/
+
+# 发布产物与构建缓存(scripts/release.sh)
+dist/

@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Task 6 主界面骨架:
+     顶栏(组织方式切换)+ 全部/未读分段 + 消息列表(会话式/单列表共用 RecyclerView)+ 主发送栏 + 附件托盘占位。
+     brief Step 3c 的发送栏 id(addBtn/targetRow/contentInput/sendBtn/attachTray)原样保留供 Task 7 使用;
+     根容器用 FrameLayout 承载「会话详情」覆盖层(与 spec §2 片内路由一致)。
+     组织切换仅切 adapter、未读过滤为内存态,均不重取数据。
+
+     insets 适配(2026-09-23):根容器 id=root 供 WindowInsetPadding.padRoot 安装系统栏/刘海 padding。
+     targetSdk=35 ⇒ Android 15+/16 强制 edge-to-edge,顶栏会绘制到状态栏/刘海之下,
+     而状态栏窗口优先吃触摸 ⇒ 顶栏「看得见、点不到」(Redmi K90 报障)。 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+  <!-- U7:主内容 + 收起态圆钮同处一个内层 FrameLayout —— 圆钮的 8dp elevation 只在本层内抬升。
+       真机实测:android:elevation 参与 ViewGroup 的**触摸分派排序**(不只是画阴影),若圆钮直接做
+       root 的子级,它会盖过 conversationDetail/settingsView(它们 elevation=0)⇒ 点会话详情的圆钮
+       会命中被盖住的主界面圆钮。包一层后由 root 的子 View 顺序决定:覆盖层恒在圆钮之上。 -->
+  <FrameLayout
+      android:layout_width="match_parent"
+      android:layout_height="match_parent">
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:orientation="vertical">
+
+    <!-- 顶栏(视觉版, 对照 mockup-b .head):
+         logo(蓝渐变方块 + 白蝉 ic_logo_cicada) + 标题(引用 @string/app_name = 知了) + 连接徽标(绿点 + 状态) + 未读角标(蓝胶囊) + 设置(ic_ms_settings)
+         (2026-09-24: U1 命名改中文「知了」、U6 品牌图标换蝉形矢量; 原为 "N" + "Notice")
+         + 顶栏第二行: 组织切换分段(会话列表/单列表, 便捷切换保留, Ruling P5) 与 全部/未读 过滤分段;
+         白底(surface) + 底部 1dp 分隔线(colorLine), 水平 padding 16dp。
+         connChip/connDot/connLabel/unreadBadge/settingsBtn/organizeSeg 的圆角底色在
+         MainActivity.bindViews 用 GradientDrawable 程序化设置(V1 不加新 drawable 文件)。 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@color/surface"
+        android:paddingStart="@dimen/spacing_m"
+        android:paddingEnd="@dimen/spacing_m"
+        android:paddingTop="@dimen/spacing_xs">
+
+      <!-- 顶栏主行: logo / 标题 / 连接徽标 / 未读角标 / 设置入口 -->
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:orientation="horizontal"
+          android:gravity="center_vertical">
+
+        <ImageView
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:background="@drawable/bg_logo"
+            android:padding="5dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_logo_cicada"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"/>
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/spacing_s"
+            android:text="@string/app_name"
+            android:textColor="@color/onSurface"
+            android:textSize="@dimen/text_l"
+            android:textStyle="bold"/>
+
+        <!-- 连接徽标: colorChip 底 + colorLine 1dp 描边(圆角 12dp), 内 7dp 绿点 + 状态文字(已连接=colorGreen) -->
+        <LinearLayout
+            android:id="@+id/connChip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginStart="@dimen/spacing_s"
+            android:paddingStart="@dimen/spacing_xs"
+            android:paddingEnd="@dimen/spacing_xs"
+            android:paddingTop="@dimen/spacing_2xs"
+            android:paddingBottom="@dimen/spacing_2xs">
+          <View
+              android:id="@+id/connDot"
+              android:layout_width="@dimen/conn_dot"
+              android:layout_height="@dimen/conn_dot"
+              android:layout_marginEnd="@dimen/spacing_2xs"/>
+          <TextView
+              android:id="@+id/connLabel"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:text="未连接"
+              android:textColor="@color/colorGreen"
+              android:textSize="@dimen/text_s"/>
+        </LinearLayout>
+
+        <!-- 未读角标: 蓝底白字 高 20dp 圆角 10dp 胶囊(updateStateText 驱动显隐/数字) -->
+        <TextView
+            android:id="@+id/unreadBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="20dp"
+            android:layout_marginStart="@dimen/spacing_s"
+            android:gravity="center"
+            android:minWidth="20dp"
+            android:paddingStart="@dimen/spacing_xs"
+            android:paddingEnd="@dimen/spacing_xs"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/text_s"
+            android:textStyle="bold"
+            android:visibility="gone"/>
+
+        <!-- 设置入口: 34dp 圆角 chip + 18dp 单色矢量(U6, tint colorPrimary) -->
+        <ImageView
+            android:id="@+id/settingsBtn"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginStart="@dimen/spacing_s"
+            android:contentDescription="@string/settings_entry"
+            android:padding="@dimen/spacing_xs"
+            android:src="@drawable/ic_ms_settings"
+            app:tint="@color/colorPrimary" />
+      </LinearLayout>
+
+      <!-- 顶栏第二行(2026-09-20 用户拍板 A 方案, 见 notes「UI 二次调整」): 组织切换(会话列表/单列表) 与
+           全部/未读 过滤**合并到同一行** —— 原先两者分处顶栏第二行与列表顶部行, 中间还夹
+           listHint 与 stateText, 纵向白占约 46dp。
+           已删除 stateText:未读数由第一行未读角标承载, 属重复信息。
+           两侧控件均为软底圆角 chip(容器底色在 MainActivity.bindViews 程序化设置, 同 mockup .seg)。 -->
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/spacing_xs"
+          android:orientation="horizontal"
+          android:gravity="center_vertical">
+
+        <LinearLayout
+            android:id="@+id/organizeSeg"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="2dp">
+          <TextView android:id="@+id/convBtn"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:paddingStart="@dimen/spacing_s"
+              android:paddingEnd="@dimen/spacing_s"
+              android:paddingTop="@dimen/spacing_2xs"
+              android:paddingBottom="@dimen/spacing_2xs"
+              android:text="会话列表"
+              android:textSize="@dimen/text_s"/>
+          <TextView android:id="@+id/flatBtn"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:paddingStart="@dimen/spacing_s"
+              android:paddingEnd="@dimen/spacing_s"
+              android:paddingTop="@dimen/spacing_2xs"
+              android:paddingBottom="@dimen/spacing_2xs"
+              android:text="单列表"
+              android:textSize="@dimen/text_s"/>
+        </LinearLayout>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1"/>
+
+        <LinearLayout
+            android:id="@+id/filterSeg"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="2dp">
+          <TextView android:id="@+id/filterAllBtn"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:paddingStart="@dimen/spacing_s"
+              android:paddingEnd="@dimen/spacing_s"
+              android:paddingTop="@dimen/spacing_2xs"
+              android:paddingBottom="@dimen/spacing_2xs"
+              android:text="全部"
+              android:textSize="@dimen/text_s"/>
+          <TextView android:id="@+id/filterUnreadBtn"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:paddingStart="@dimen/spacing_s"
+              android:paddingEnd="@dimen/spacing_s"
+              android:paddingTop="@dimen/spacing_2xs"
+              android:paddingBottom="@dimen/spacing_2xs"
+              android:text="未读"
+              android:textSize="@dimen/text_s"/>
+        </LinearLayout>
+      </LinearLayout>
+
+      <!-- 顶栏底部 1dp 分隔线 -->
+      <View
+          android:layout_width="match_parent"
+          android:layout_height="1dp"
+          android:layout_marginTop="@dimen/spacing_xs"
+          android:background="@color/colorLine"/>
+      <!-- Task 9 主列表(单列表)多选工具条(spec §6.2):紧跟顶栏、位于 listView 上方。
+           **刻意放在顶栏容器内部**:MainTopBarLayoutTest#listStartsRightBelowTheTopBar 钉住
+           「listView 上方紧挨的兄弟必须是顶栏(含两个分段)」—— 作为顶栏的最后一个子 View 既满足该守卫,
+           又让工具条自然吸附在列表上沿(默认 visibility=gone,不常驻占位)。
+           子 View id 与会话详情的 selectionBar 共用;renderSelectionBar()(ui/SelectionBar.kt)
+           只在传入的 bar 作用域内查找,两处互不干扰。 -->
+      <LinearLayout
+          android:id="@+id/listSelectionBar"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:orientation="horizontal"
+          android:gravity="center_vertical"
+          android:background="@color/colorChip"
+          android:paddingStart="@dimen/spacing_m"
+          android:paddingEnd="@dimen/spacing_s"
+          android:paddingTop="@dimen/spacing_xs"
+          android:paddingBottom="@dimen/spacing_xs"
+          android:visibility="gone">
+        <TextView
+            android:id="@+id/selectionCount"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/onSurface"
+            android:textSize="@dimen/text_s"/>
+        <TextView
+            android:id="@+id/selectionDelete"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/selection_action_min_h"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/spacing_m"
+            android:paddingEnd="@dimen/spacing_m"
+            android:paddingTop="@dimen/spacing_xs"
+            android:paddingBottom="@dimen/spacing_xs"
+            android:text="@string/action_delete"
+            android:textColor="@color/colorPrimary"
+            android:textSize="@dimen/text_s"
+            android:textStyle="bold"/>
+        <TextView
+            android:id="@+id/selectionCancel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/selection_action_min_h"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/spacing_m"
+            android:paddingEnd="@dimen/spacing_m"
+            android:paddingTop="@dimen/spacing_xs"
+            android:paddingBottom="@dimen/spacing_xs"
+            android:text="@string/action_cancel"
+            android:textColor="@color/textSecondary"
+            android:textSize="@dimen/text_s"/>
+      </LinearLayout>
+    </LinearLayout>
+
+    <!-- (2026-09-20 用户拍板, 见 notes「UI 二次调整」) 原 G1「列表顶部单行」已删除:
+         该行含 listHint 提示文案 + 全部/未读分段 + topRowDivider, 与顶栏第二行合并后可省下一整行。
+         过滤分段已上移到顶栏第二行;提示文案与 stateText 一并去除(未读数由顶栏角标承载)。 -->
+
+    <!-- V7 列表区背景 colorPanel(mockup-b .body 的 panel 色): 列表容器灰底让消息卡片/会话条目浮起;
+         会话条目/卡片自身背景不变(surface)。
+         Wave 2 Batch 3:列表区包一层 FrameLayout(id=listContainer)承载空态覆盖层
+         (emptyState 居中浮在列表之上,默认 gone;MainActivity.updateEmptyState 驱动)。 -->
+    <FrameLayout
+        android:id="@+id/listContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/colorPanel">
+
+      <androidx.recyclerview.widget.RecyclerView
+          android:id="@+id/listView"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          android:paddingTop="@dimen/list_edge"
+          android:paddingBottom="@dimen/list_edge"/>
+
+      <!-- 空态:未配置 →「尚未配置服务器」+「去设置」;已配置但为空 →「暂无消息」/「暂无未读消息」。 -->
+      <LinearLayout
+          android:id="@+id/emptyState"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          android:gravity="center"
+          android:orientation="vertical"
+          android:visibility="gone">
+        <TextView
+            android:id="@+id/emptyText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/empty_no_messages"
+            android:textColor="@color/textSecondary"
+            android:textSize="@dimen/text_m"/>
+        <TextView
+            android:id="@+id/emptyGoSettings"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_m"
+            android:gravity="center"
+            android:minHeight="@dimen/selection_action_min_h"
+            android:paddingStart="@dimen/spacing_l"
+            android:paddingEnd="@dimen/spacing_l"
+            android:paddingTop="@dimen/spacing_xs"
+            android:paddingBottom="@dimen/spacing_xs"
+            android:text="@string/empty_go_settings"
+            android:textColor="@color/colorPrimary"
+            android:textSize="@dimen/text_m"
+            android:textStyle="bold"
+            android:visibility="gone"/>
+      </LinearLayout>
+    </FrameLayout>
+
+    <!-- 主发送区(V5 视觉对齐 mockup .tray/.sendto/.composer):
+         surface 底; 附件托盘(colorTray 底)展开时位于 targetRow/composer 上方, 内容由 AttachTrayView 填充;
+         下方依次 targetRow(发送到) + 输入框(composer)。
+         U7: 主界面发送栏也**默认收起**(android:visibility="gone"), 由右下圆钮展开;
+         不再随组织方式自动可见(G2 的「会话式隐藏」语义并入 U7 的收起/展开状态机)。 -->
+    <LinearLayout
+        android:id="@+id/mainSendBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@color/surface"
+        android:visibility="gone">
+
+      <!-- U7 收起标记:居中的向下 chevron(ic_ms_expand_more, 18dp, tint textSecondary)—— 明确「点我收起」,
+           **不是拖动交互**(用户裁定不加拖动)。spec §3 U7 要求点按区域不小于 32dp 高 ⇒ 18dp 图标包进
+           32dp 透明容器,监听挂容器;容器 contentDescription 供无障碍读出「收起发送栏」。 -->
+      <FrameLayout
+          android:id="@+id/composerGrabber"
+          android:layout_width="match_parent"
+          android:layout_height="@dimen/composer_grabber_touch_h"
+          android:clickable="true"
+          android:contentDescription="@string/composer_collapse">
+        <ImageView
+            android:layout_width="@dimen/composer_chevron"
+            android:layout_height="@dimen/composer_chevron"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_ms_expand_more"
+            app:tint="@color/textSecondary"/>
+      </FrameLayout>
+
+      <!-- 附件托盘(mockup .tray): 灰底 colorPanel, 顶部自带 1dp 分隔线作为其顶边框;
+           附件入口已隐藏,托盘由 AttachTrayView 填充但恒收起; 位于发送目标行/输入框上方。 -->
+      <LinearLayout
+          android:id="@+id/attachTray"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:orientation="vertical"
+          android:background="@color/colorTray"
+          android:visibility="gone">
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/colorLine"/>
+      </LinearLayout>
+
+      <!-- 发送区顶部分隔线(托盘收起时即 targetRow 的顶边框; 展开时位于托盘与 targetRow 之间) -->
+      <View
+          android:layout_width="match_parent"
+          android:layout_height="1dp"
+          android:background="@color/colorLine"/>
+
+      <!-- targetRow 独立整行(mockup .sendto): "发送到: <cur> ▾", 灰底 colorChip + 主题蓝字;
+           点击弹 SendToPicker(wireControls 绑定, 不改功能)。 -->
+      <TextView
+          android:id="@+id/targetRow"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:text="发送到: notice ▾"
+          android:textColor="@color/textSecondary"
+          android:textSize="@dimen/text_s"
+          android:background="@color/colorTray"
+          android:paddingStart="@dimen/spacing_m"
+          android:paddingEnd="@dimen/spacing_m"
+          android:paddingTop="@dimen/spacing_xs"
+          android:paddingBottom="@dimen/spacing_xs"/>
+
+      <!-- targetRow 行下方 1dp 分隔线(mockup .sendto 与 .composer 各一条, 与发送区顶部 colorLine 呼应) -->
+      <View
+          android:layout_width="match_parent"
+          android:layout_height="1dp"
+          android:background="@color/colorLine"/>
+
+      <!-- composer 行(mockup .composer): 圆"＋" + 圆角灰底输入框 + 蓝底白字发送 -->
+      <LinearLayout
+          android:id="@+id/composer"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:orientation="horizontal"
+          android:gravity="center_vertical"
+          android:paddingStart="@dimen/spacing_s"
+          android:paddingEnd="@dimen/spacing_s"
+          android:paddingTop="@dimen/spacing_s"
+          android:paddingBottom="@dimen/spacing_s">
+
+        <!-- 附件入口暂隐藏(2026-09-15 决策):媒体/语音能力延后到 M5,见 client/AGENTS.md §11。
+             恢复方式:删除本行 android:visibility,并在 MainActivity.wireControls 恢复 addBtn 点击监听。 -->
+        <Button android:id="@+id/addBtn"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:visibility="gone"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:padding="@dimen/spacing_none"
+            android:background="@drawable/bg_send_add"
+            android:text="＋"
+            android:textColor="@color/colorPrimary"
+            android:textSize="@dimen/text_xl"
+            android:textAllCaps="false"/>
+
+        <EditText android:id="@+id/contentInput"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/spacing_xs"
+            android:layout_marginEnd="@dimen/spacing_xs"
+            android:background="@drawable/bg_send_input"
+            android:paddingStart="@dimen/spacing_m"
+            android:paddingEnd="@dimen/spacing_m"
+            android:gravity="center_vertical"
+            android:hint="输入要发送的内容…"
+            android:textColorHint="@color/textSecondary"
+            android:textColor="@color/onSurface"
+            android:textSize="@dimen/text_m"
+            android:inputType="text"
+            android:maxLines="1"/>
+
+        <Button android:id="@+id/sendBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingStart="@dimen/spacing_l"
+            android:paddingEnd="@dimen/spacing_l"
+            android:background="@drawable/bg_send_btn"
+            android:text="发送"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/text_m"
+            android:textStyle="bold"
+            android:textAllCaps="false"/>
+      </LinearLayout>
+    </LinearLayout>
+  </LinearLayout>
+
+  <!-- U7 主界面收起态入口: 50dp 圆钮(@color/colorSoftbg 软底 + 蓝色气泡矢量)。
+       点它只展开、不弹键盘;圆钮与内部图标各自用 @dimen token(Ruling N:布局不得写字面尺寸)。 -->
+  <FrameLayout
+      android:id="@+id/composerFab"
+      android:layout_width="@dimen/composer_fab"
+      android:layout_height="@dimen/composer_fab"
+      android:layout_gravity="bottom|end"
+      android:layout_marginEnd="@dimen/spacing_m"
+      android:layout_marginBottom="@dimen/spacing_m"
+      android:background="@drawable/bg_composer_fab"
+      android:contentDescription="@string/composer_expand"
+      android:elevation="@dimen/spacing_xs">
+    <ImageView
+        android:layout_width="@dimen/composer_fab_icon"
+        android:layout_height="@dimen/composer_fab_icon"
+        android:layout_gravity="center"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_ms_chat_bubble"
+        app:tint="@color/colorPrimary"/>
+  </FrameLayout>
+  </FrameLayout>
+
+  <!-- 会话详情覆盖层(独立 view;openConversation 时显示,‹ 返回隐藏) -->
+  <com.notice.android.ui.ConversationDetailView
+      android:id="@+id/conversationDetail"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:visibility="gone"/>
+</FrameLayout>

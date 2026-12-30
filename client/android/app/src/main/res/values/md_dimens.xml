@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 设计稿 .md .img{height:90px;border-radius:10px;font-size:12px;margin-top:6px} -->
+    <dimen name="md_img_h">90dp</dimen>
+    <dimen name="md_img_radius">10dp</dimen>
+    <dimen name="md_img_gap">6dp</dimen>
+    <dimen name="md_img_label">12sp</dimen>
+    <!-- 设计稿未定义真图版式(D3);暂定上限 240dp -->
+    <dimen name="md_img_max_h">240dp</dimen>
+    <!-- 设计稿 .md code{font-size:12.5px} -->
+    <dimen name="md_code_text">12.5sp</dimen>
+    <!-- 设计稿 .md .quote{border-left:3px solid;padding-left:8px} -->
+    <dimen name="md_quote_width">3dp</dimen>
+    <dimen name="md_quote_pad">8dp</dimen>
+    <!-- 分隔线:设计稿未定义 .md 的 hr/rule 样式,沿用既有语义色 @color/colorLine + 1dp(与 .flist 分隔线同色) -->
+    <dimen name="md_rule_h">1dp</dimen>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 浅色语义色(values-night/colors.xml 提供深色覆盖) -->
+    <color name="colorPrimary">#1565C0</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="onSurface">#1C1F26</color>
+    <color name="textSecondary">#6B7280</color>
+    <color name="bubbleMe">#E3F0FF</color>
+    <color name="bubbleThem">#F7F8FA</color>
+    <!-- V4 气泡描边(mockup-b .msg border): 收到灰泡边 / 本机蓝泡边 -->
+    <color name="bubbleThemBorder">#E2E5EA</color>
+    <color name="bubbleMeBorder">#C5DCF7</color>
+    <!-- V1 补齐(mockup-b 视觉规范): 连接绿/未读/底色 chip/分隔线/头像底/列表面板 -->
+    <color name="colorGreen">#16A34A</color>
+    <color name="colorUnread">#1565C0</color>
+    <color name="colorChip">#EEF2F7</color>
+    <color name="colorLine">#E6E9EE</color>
+    <color name="colorAvbg">#EEF2F7</color>
+    <color name="colorPanel">#F2F4F7</color>
+    <!-- G0 对齐 mockup-b 的三个独立语义色(此前被 colorChip 混用) -->
+    <color name="colorSoftbg">#EEF1F4</color>
+    <color name="colorTray">#F7F8FA</color>
+    <color name="colorCodebg">#ECEEF1</color>
+
+    <!-- 日志页级别色(2026-09-20 日志页重做): DEBUG 次要灰 / INFO 绿 / WARN 橙 / ERROR 红,
+         与 mockup-b 既有语义色同族;深色由 values-night/colors.xml 覆盖。 -->
+    <color name="logDebug">#6B7280</color>
+    <color name="logInfo">#16A34A</color>
+    <color name="logWarn">#D97706</color>
+    <color name="logError">#DC2626</color>
+</resources>

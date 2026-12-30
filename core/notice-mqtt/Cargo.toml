@@ -1,0 +1,51 @@
+[package]
+name = "notice-mqtt"
+version = "0.1.0"
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+# rlib 供 notice-ffi 依赖;cdylib 供 wasm-bindgen 导出(WasmMqttClient 浏览器门面,wasm32 产物)。
+crate-type = ["rlib", "cdylib"]
+
+[features]
+# 默认 rust-mqtt:CLI / Android(notice-ffi)/ 浏览器 wasm 统一走同一后端(设计约定)。
+# backend-rumqtt(rumqttc-v5-next)保留为可选后端——行为等价基准,CI 单独跑回归防腐烂;
+# 两者互斥,不支持 --all-features(见 src/backend/mod.rs 的 SelectedBackend 互斥条件)。
+default = ["backend-rustmqtt"]
+backend-rumqtt = ["dep:rumqttc-v5-next","dep:tokio"]
+backend-rustmqtt = ["dep:rust-mqtt","dep:embedded-io-async","dep:futures","dep:tokio","dep:embedded-io-adapters","dep:web-sys","dep:js-sys","dep:wasm-bindgen","dep:wasm-bindgen-futures","dep:rustls","dep:tokio-rustls","dep:tokio-tungstenite","dep:webpki-roots"]
+# 测试专用信任注入:默认关闭;关闭时注入字段与代码路径不参与编译。
+test-tls-root = ["backend-rustmqtt", "dep:rustls-pemfile"]
+
+[dependencies]
+notice-protocol = { path = "../notice-protocol" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+rumqttc-v5-next = { workspace = true, optional = true }
+rust-mqtt = { version = "0.5.1", optional = true }
+embedded-io-async = { version = "0.7", optional = true }
+embedded-io-adapters = { version = "0.7", features = ["tokio-1"], optional = true }
+futures = { version = "0.3", optional = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+web-sys = { version = "0.3", features = ["WebSocket","BinaryType","MessageEvent","CloseEvent","ErrorEvent","console","Window","Location"], optional = true }
+js-sys = { version = "0.3", optional = true }
+wasm-bindgen-futures = { version = "0.4", optional = true }
+# 与本机/CI 的 wasm-bindgen CLI 0.2.118 匹配(见 server/web/Cargo.patch.toml):实际版本由 core/Cargo.lock 钉死。
+# 注意**不可写成 "=0.2.118"**:该 dep 被 backend-rustmqtt 启用后,精确 pin 会进入所有原生消费者(如 client/cli)
+# 的解析图,与 chrono→js-sys(=0.2.127) 冲突致其 lock 无解;wasm 构建的版本一致性由 core/Cargo.lock 保证。
+wasm-bindgen = { version = "0.2.118", optional = true }
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+tokio = { workspace = true, optional = true }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"], optional = true }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12", "logging"], optional = true }
+# 0.25+ 起 tungstenite 的 Message 载荷改为 Bytes(非 Vec<u8>),ws_native.rs 的桥接需 .to_vec()/.into() 转换。
+tokio-tungstenite = { version = "0.30", default-features = false, features = ["connect", "handshake", "rustls-tls-webpki-roots"], optional = true }
+# 注意:rustls-tls-webpki-roots 会带 handshake,但不含 connect(即 tokio/net 与握手入口),必须显式加上
+webpki-roots = { version = "0.26", optional = true }
+rustls-pemfile = { version = "2", optional = true }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- G3 面板上滑进入(自建: framework 的 slide_in_up 是私有资源, 引用会 aapt2 链接失败) -->
+<set xmlns:android="http://schemas.android.com/apk/res/android">
+    <translate android:fromYDelta="100%" android:toYDelta="0" android:duration="220"/>
+    <alpha android:fromAlpha="0.6" android:toAlpha="1.0" android:duration="220"/>
+</set>

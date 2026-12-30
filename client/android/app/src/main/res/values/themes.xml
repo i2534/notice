@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- M1:必须 AppCompat DayNight 主题(而非原生 Theme.Material.Light),
+         否则 AppCompatDelegate.setDefaultNightMode 不生效,三模式主题无法切换。
+         语义色引用 values/colors.xml,深色由 values-night/colors.xml 覆盖。
+
+         G8:抽 Base 承载"与明暗无关"的全部主题项(含状态栏/导航栏底色),
+         values-night/themes.xml 只覆盖 windowLight* 两项 —— 因为 Android 资源覆盖是
+         「同 name + 更具体 qualifier 整体替换」,若夜间只写两项会让其余项回落 AppCompat 默认值。 -->
+    <style name="Theme.NoticeSpike.Base" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorAccent">@color/colorPrimary</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/onSurface</item>
+        <item name="colorPrimaryVariant">@color/colorPrimary</item>
+        <item name="android:windowBackground">@color/surface</item>
+        <!-- G8: 状态栏/导航栏与顶栏同底(surface, 深浅自动覆盖) -->
+        <item name="android:statusBarColor">@color/surface</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+    </style>
+
+    <!-- 浅色: 系统栏图标用深色 -->
+    <style name="Theme.NoticeSpike" parent="Theme.NoticeSpike.Base">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

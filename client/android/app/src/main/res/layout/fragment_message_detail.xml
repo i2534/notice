@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- V6 消息详情页(mockup-b #messageDetail): 返回条(back 圆角 8dp colorChip)+ 标题 + 完整 Markdown
+     正文(不折叠,长文可滚动)+ 元信息圆角卡片 + 回复栏对齐发送栏(圆角输入/蓝色发送)。
+     由 MessageDetailView(覆盖层 View)承载;根背景 surface 盖住主界面。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/surface">
+
+  <!-- 返回条(mockup .dhead): detailMimeBack 圆角 8dp colorChip + 标题 -->
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="horizontal"
+      android:gravity="center_vertical"
+      android:paddingStart="@dimen/spacing_m"
+      android:paddingEnd="@dimen/spacing_m"
+      android:paddingTop="@dimen/spacing_s"
+      android:paddingBottom="@dimen/spacing_s">
+    <TextView
+        android:id="@+id/detailMimeBack"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:gravity="center"
+        android:background="@drawable/bg_detail_back"
+        android:text="‹"
+        android:textSize="@dimen/text_xl"
+        android:textColor="@color/onSurface"/>
+    <TextView
+        android:id="@+id/detailMimeTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="@dimen/spacing_s"
+        android:textSize="@dimen/text_conv_topic"
+        android:textStyle="bold"
+        android:textColor="@color/onSurface"
+        android:maxLines="1"
+        android:ellipsize="end"/>
+    <!-- G10 头部右侧 meta(mockup #messageDetail .dmeta) -->
+    <TextView
+        android:id="@+id/detailMimeHeaderMeta"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_xs"
+        android:text="@string/detail_meta_label"
+        android:textSize="@dimen/text_xs"
+        android:textColor="@color/textSecondary"/>
+    <!-- 2026-10-19(复制): 两条目入口(纯文本 / Markdown 原文);长按选择由正文自身提供。 -->
+    <TextView
+        android:id="@+id/detailMimeCopy"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_s"
+        android:paddingStart="@dimen/spacing_xs"
+        android:paddingEnd="@dimen/spacing_xs"
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp"
+        android:minHeight="36dp"
+        android:gravity="center"
+        android:text="@string/detail_copy_label"
+        android:textSize="@dimen/text_xs"
+        android:textColor="@color/colorPrimary"/>
+    <!-- Task 10(详情页删除): 头部「删除」入口,排在「复制」之后(同一返回条)。
+         颜色用 colorPrimary —— 仓内无危险色 token,新增颜色资源会与主题色板脱节;
+         破坏性语义由二次确认框承担,不靠红色。 -->
+    <TextView
+        android:id="@+id/detailMimeDelete"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_xs"
+        android:paddingStart="@dimen/spacing_xs"
+        android:paddingEnd="@dimen/spacing_xs"
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp"
+        android:minHeight="36dp"
+        android:gravity="center"
+        android:text="@string/action_delete"
+        android:textSize="@dimen/text_xs"
+        android:textColor="@color/colorPrimary"/>
+  </LinearLayout>
+  <!-- 返回条底部 1dp 分隔线(mockup .dhead border-bottom) -->
+  <View
+      android:layout_width="match_parent"
+      android:layout_height="1dp"
+      android:background="@color/colorLine"/>
+
+  <!-- 完整正文 + 元信息: 圆角卡片(bg_msg_card 圆角 14dp + 1dp colorLine 描边);
+       mockup .dlist 继承 .body panel 灰底, 让 surface 白卡片浮起 -->
+  <ScrollView
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:layout_weight="1"
+      android:background="@color/colorPanel">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_s">
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:orientation="vertical"
+          android:background="@drawable/bg_msg_card"
+          android:padding="@dimen/spacing_s">
+        <!-- G10 卡片顶部"主题 <topic>"badge 行(mockup .msg .mt / .mt .b) -->
+        <LinearLayout
+            android:id="@+id/detailMimeTopicRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="3dp">
+          <TextView
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:text="@string/detail_topic_label"
+              android:textSize="@dimen/text_s"
+              android:textStyle="bold"
+              android:textColor="@color/onSurface"/>
+          <TextView
+              android:id="@+id/detailMimeTopic"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_marginStart="@dimen/spacing_xs"
+              android:paddingLeft="5dp"
+              android:paddingRight="5dp"
+              android:paddingTop="1dp"
+              android:paddingBottom="1dp"
+              android:background="@drawable/bg_topic_badge"
+              android:textSize="@dimen/msg_badge_text"
+              android:textColor="@color/textSecondary"/>
+        </LinearLayout>
+        <!-- R10a(2026-09-25):「来源 · 时间」上移到正文之前 —— 原位置在正文之后,长消息会把
+             它顶出首屏(真机实测:打开详情页时该节点不在可访问树,须滚到底才见)⇒ 用户报「来源一直缺失」。
+             单行 + ellipsize:webhook 路径已把 client 限长 64 字符(SanitizeString),但 MQTT 直发路径
+             无清洗(与 title/content 同款既有约定),故显示侧仍须兜住(Review Focus #2)。
+             与「主题」行**分行**、不做同行抢宽 —— 长主题名(如 notice/host_check)不会把来源挤没(Review Focus #3)。 -->
+        <TextView
+            android:id="@+id/detailMimeMeta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_2xs"
+            android:layout_marginBottom="@dimen/spacing_xs"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:gravity="end"
+            android:textSize="@dimen/text_xs"
+            android:textColor="@color/textSecondary"/>
+        <!-- 正文容器(A2-3):详情页不折叠(setCollapseToLines(0)); 样式由 DesignMarkdownTheme + 容器代码提供 -->
+        <com.notice.android.ui.markdown.MessageBodyView
+            android:id="@+id/detailMimeBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+      </LinearLayout>
+    </LinearLayout>
+  </ScrollView>
+
+  <!-- 回复栏(与主界面/会话详情一致, 对齐 mockup .tray/.sendto/.composer): surface 底;
+       附件托盘在上方, 依次 targetRow(发送到)+ 输入框(+ 输入 回复)。 -->
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:background="@color/surface">
+
+    <!-- 附件托盘(mockup .tray): 灰底 colorPanel, 顶部自带 1dp 分隔线, + 展开/收起 -->
+    <LinearLayout
+        android:id="@+id/detailMimeAttachTray"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@color/colorTray"
+        android:visibility="gone">
+      <View
+          android:layout_width="match_parent"
+          android:layout_height="1dp"
+          android:background="@color/colorLine"/>
+    </LinearLayout>
+
+    <!-- 发送区顶部分隔线(托盘收起时即 targetRow 顶边框; 展开时位于托盘与 targetRow 之间) -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/colorLine"/>
+
+    <!-- targetRow 独立整行(mockup .sendto): "发送到: <topic> ▾", 灰底 colorChip + 主题蓝字; 点击弹 SendToPicker -->
+    <TextView
+        android:id="@+id/detailMimeTargetRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="发送到: ▾"
+        android:textColor="@color/textSecondary"
+        android:textSize="@dimen/text_s"
+        android:background="@color/colorTray"
+        android:paddingStart="@dimen/spacing_m"
+        android:paddingEnd="@dimen/spacing_m"
+        android:paddingTop="@dimen/spacing_xs"
+        android:paddingBottom="@dimen/spacing_xs"/>
+
+    <!-- targetRow 行下方 1dp 分隔线(mockup .sendto 与 .composer 各一条) -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/colorLine"/>
+
+    <!-- composer 行(mockup .composer): 圆"＋" + 圆角灰底输入框 + 蓝底白字回复
+         附件入口暂隐藏(2026-09-15 决策):媒体/语音能力延后到独立里程碑,见 client/AGENTS.md §11。
+         恢复方式:删除 detailMimeAddBtn 的 android:visibility,并在 MessageDetailView.show 恢复其点击监听。 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/spacing_s"
+        android:paddingEnd="@dimen/spacing_s"
+        android:paddingTop="@dimen/spacing_s"
+        android:paddingBottom="@dimen/spacing_s">
+
+      <Button android:id="@+id/detailMimeAddBtn"
+          android:layout_width="40dp"
+          android:layout_height="40dp"
+          android:visibility="gone"
+          android:minWidth="0dp"
+          android:minHeight="0dp"
+          android:padding="@dimen/spacing_none"
+          android:background="@drawable/bg_send_add"
+          android:text="＋"
+          android:textColor="@color/colorPrimary"
+          android:textSize="@dimen/text_xl"
+          android:textAllCaps="false"/>
+
+      <EditText
+          android:id="@+id/detailMimeInput"
+          android:layout_width="0dp"
+          android:layout_height="40dp"
+          android:layout_weight="1"
+          android:layout_marginStart="@dimen/spacing_xs"
+          android:layout_marginEnd="@dimen/spacing_xs"
+          android:background="@drawable/bg_send_input"
+          android:paddingStart="@dimen/spacing_m"
+          android:paddingEnd="@dimen/spacing_m"
+          android:gravity="center_vertical"
+          android:hint="回复这条消息…"
+          android:textColorHint="@color/textSecondary"
+          android:textColor="@color/onSurface"
+          android:textSize="@dimen/text_m"
+          android:inputType="text"
+          android:maxLines="1"/>
+      <Button
+          android:id="@+id/detailMimeSend"
+          android:layout_width="wrap_content"
+          android:layout_height="40dp"
+          android:minWidth="0dp"
+          android:minHeight="0dp"
+          android:paddingStart="@dimen/spacing_l"
+          android:paddingEnd="@dimen/spacing_l"
+          android:background="@drawable/bg_send_btn"
+          android:text="回复"
+          android:textColor="#FFFFFF"
+          android:textSize="@dimen/text_m"
+          android:textStyle="bold"
+          android:textAllCaps="false"/>
+    </LinearLayout>
+  </LinearLayout>
+</LinearLayout>

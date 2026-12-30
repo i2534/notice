@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 运行日志页(2026-09-20 重做, 用户拍板 A 方案 + 加复制):
+     顶栏   = 「‹ 返回」chip + 标题 + 「ic_ms_calendar_month 范围 ▾」chip(点开日期选择);
+     操作条 = **两行**:第一行元信息(共 N 条 · M 个日期)独占整行, 第二行
+              「ic_ms_content_copy 复制」「ic_ms_share 分享」「ic_ms_delete 清空」右对齐。
+              为什么拆两行:360dp 屏上元信息与 3 个 chip 同处一行时只剩约 104dp,
+              真机会把「共 1002 条 · 3 个日期」截断成「共 1002 条 · 3 …」(真机实测), 故合并不再成立;
+     列表   = 日期头(今天/昨天/MM-dd 星期) + 条目(时间 | 级别着色 | tag: 正文)。
+     所有 chip 复用 @drawable/bg_chip(softbg 底 + 1dp colorLine 描边, 16dp 圆角),
+     与设置页图标风格一致;字号/间距一律取 @dimen token。 -->
+<!-- insets 适配(2026-09-23):id=logsRoot 供 WindowInsetPadding.padRoot 安装系统栏/刘海 padding
+     (同主界面;非 edge-to-edge 机型收到 0,严格 no-op)。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/logsRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/colorPanel">
+
+  <!-- 顶栏:返回 / 标题 / 日期范围 -->
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="horizontal"
+      android:gravity="center_vertical"
+      android:background="@color/surface"
+      android:paddingStart="@dimen/spacing_m"
+      android:paddingEnd="@dimen/spacing_m"
+      android:paddingTop="@dimen/spacing_xs"
+      android:paddingBottom="@dimen/spacing_xs">
+
+    <TextView
+        android:id="@+id/logsBack"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_chip"
+        android:paddingStart="@dimen/spacing_s"
+        android:paddingEnd="@dimen/spacing_s"
+        android:paddingTop="@dimen/spacing_2xs"
+        android:paddingBottom="@dimen/spacing_2xs"
+        android:text="‹ 返回"
+        android:textColor="@color/onSurface"
+        android:textSize="@dimen/text_s"/>
+
+    <TextView
+        android:id="@+id/logsTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="@dimen/spacing_xs"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:text="运行日志"
+        android:textColor="@color/onSurface"
+        android:textSize="@dimen/text_conv_topic"
+        android:textStyle="bold"/>
+
+    <TextView
+        android:id="@+id/logsDays"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_chip"
+        android:paddingStart="@dimen/spacing_s"
+        android:paddingEnd="@dimen/spacing_s"
+        android:paddingTop="@dimen/spacing_2xs"
+        android:paddingBottom="@dimen/spacing_2xs"
+        android:text="全部 ▾"
+        android:textColor="@color/colorPrimary"
+        android:textSize="@dimen/text_s"/>
+  </LinearLayout>
+
+  <View
+      android:layout_width="match_parent"
+      android:layout_height="1dp"
+      android:background="@color/colorLine"/>
+
+  <!-- 操作条(两行):第一行元信息独占整行(360dp 上单行放不下, 会截断);
+       第二行三个 chip 右对齐。外层仍是 surface 底的操作条容器。 -->
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:background="@color/surface"
+      android:paddingStart="@dimen/spacing_m"
+      android:paddingEnd="@dimen/spacing_m"
+      android:paddingTop="@dimen/spacing_2xs"
+      android:paddingBottom="@dimen/spacing_2xs">
+
+    <!-- 第一行:元信息独占整行 -->
+    <TextView
+        android:id="@+id/logsMeta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:text=""
+        android:textColor="@color/textSecondary"
+        android:textSize="@dimen/text_xs"/>
+
+    <!-- 第二行:三个 chip 右对齐 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="end"
+        android:layout_marginTop="@dimen/spacing_2xs">
+
+    <TextView
+        android:id="@+id/logsCopy"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_chip"
+        android:paddingStart="@dimen/spacing_s"
+        android:paddingEnd="@dimen/spacing_s"
+        android:paddingTop="@dimen/spacing_2xs"
+        android:paddingBottom="@dimen/spacing_2xs"
+        android:drawableStart="@drawable/ic_ms_content_copy"
+        android:drawablePadding="@dimen/spacing_xxs"
+        android:drawableTint="@color/textSecondary"
+        android:text="复制"
+        android:textColor="@color/onSurface"
+        android:textSize="@dimen/text_s"/>
+
+    <TextView
+        android:id="@+id/logsShare"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_2xs"
+        android:background="@drawable/bg_chip"
+        android:paddingStart="@dimen/spacing_s"
+        android:paddingEnd="@dimen/spacing_s"
+        android:paddingTop="@dimen/spacing_2xs"
+        android:paddingBottom="@dimen/spacing_2xs"
+        android:drawableStart="@drawable/ic_ms_share"
+        android:drawablePadding="@dimen/spacing_xxs"
+        android:drawableTint="@color/textSecondary"
+        android:text="分享"
+        android:textColor="@color/onSurface"
+        android:textSize="@dimen/text_s"/>
+
+    <TextView
+        android:id="@+id/logsClear"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_2xs"
+        android:background="@drawable/bg_chip"
+        android:paddingStart="@dimen/spacing_s"
+        android:paddingEnd="@dimen/spacing_s"
+        android:paddingTop="@dimen/spacing_2xs"
+        android:paddingBottom="@dimen/spacing_2xs"
+        android:drawableStart="@drawable/ic_ms_delete"
+        android:drawablePadding="@dimen/spacing_xxs"
+        android:drawableTint="@color/textSecondary"
+        android:text="清空"
+        android:textColor="@color/logError"
+        android:textSize="@dimen/text_s"/>
+    </LinearLayout>
+  </LinearLayout>
+
+  <View
+      android:layout_width="match_parent"
+      android:layout_height="1dp"
+      android:background="@color/colorLine"/>
+
+  <!-- 列表 + 空态 -->
+  <FrameLayout
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:layout_weight="1">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/logsList"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingStart="@dimen/spacing_s"
+        android:paddingEnd="@dimen/spacing_s"
+        android:paddingTop="@dimen/list_edge"
+        android:paddingBottom="@dimen/list_edge"
+        android:clipToPadding="false"/>
+
+    <TextView
+        android:id="@+id/logsEmpty"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="(暂无日志:日志在首次写入后可见)"
+        android:textColor="@color/textSecondary"
+        android:textSize="@dimen/text_m"
+        android:visibility="gone"/>
+  </FrameLayout>
+</LinearLayout>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 深色语义色(覆盖 values/colors.xml 同名色值) -->
+    <color name="colorPrimary">#5AA7F0</color>
+    <color name="surface">#1A1D24</color>
+    <color name="onSurface">#E6E9EF</color>
+    <color name="textSecondary">#9AA4AF</color>
+    <color name="bubbleMe">#173A5C</color>
+    <color name="bubbleThem">#232733</color>
+    <!-- V4 气泡描边(mockup-b .msg border, 深色): 收到灰泡边 / 本机蓝泡边 -->
+    <color name="bubbleThemBorder">#2B303B</color>
+    <color name="bubbleMeBorder">#24547F</color>
+    <!-- V1 补齐(mockup-b 深色): 连接绿/未读/底色 chip/分隔线/头像底/列表面板 -->
+    <color name="colorGreen">#2EBD63</color>
+    <color name="colorUnread">#5AA7F0</color>
+    <color name="colorChip">#242833</color>
+    <color name="colorLine">#2A2E37</color>
+    <color name="colorAvbg">#242833</color>
+    <color name="colorPanel">#14161C</color>
+    <!-- G0(mockup-b 深色主题的 softbg / tray / codebg 三色) -->
+    <color name="colorSoftbg">#20242D</color>
+    <color name="colorTray">#232733</color>
+    <color name="colorCodebg">#262B34</color>
+
+    <!-- 日志页级别色(深色覆盖):提高明度保证深底可读性 -->
+    <color name="logDebug">#9AA4AF</color>
+    <color name="logInfo">#2EBD63</color>
+    <color name="logWarn">#FBBF24</color>
+    <color name="logError">#F87171</color>
+</resources>

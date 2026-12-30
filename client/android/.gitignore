@@ -1,0 +1,23 @@
+# Gradle
+.gradle/
+build/
+app/build/
+local.properties
+
+# Android
+*.apk
+*.aab
+.cxx/
+
+# jniLibs(由 cargo-ndk 生成)
+app/src/main/jniLibs/
+
+# Rust(cross-compile 产物)。core 的 target 在仓库根已有规则,这里针对 app 内的 target 目录
+app/build/rust-target*/
+
+# Kotlin/IDE
+.idea/
+*.iml
+
+# Task 5:真机 E2E 产物(截图是 PNG,根 .gitignore 的 *.log 盖不住)
+e2e/artifacts/

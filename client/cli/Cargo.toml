@@ -1,0 +1,44 @@
+[package]
+name = "notice-cli"
+version = "0.1.0"
+edition = "2021"
+authors = ["i2534 <i2534@163.com>"]
+license = "MIT"
+repository = "https://github.com/i2534/notice"
+publish = false
+description = "Notice 消息推送 CLI: send webhook 发送 / listen MQTT 订阅"
+
+[dependencies]
+notice-protocol = { path = "../../core/notice-protocol" }
+notice-mqtt = { path = "../../core/notice-mqtt" }
+clap = { version = "4", features = ["derive", "env"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal", "process", "time", "sync"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = "0.4"
+
+[dev-dependencies]
+assert_cmd = "2"
+predicates = "3"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "notice-cli"
+path = "src/main.rs"
+
+# 发布二进制体积优化(2026-09-23,实测 linux-amd64:8.67MB → 3.28MB,-62%)
+#   strip           : release 默认带 .symtab(readelf 可见),约 2.2MB 纯符号
+#   lto/codegen-units: 跨 crate LTO + 单 CGU
+#   opt-level="z"   : 体积优先(牺牲部分运行速度,CLI 场景无感)
+#   panic="abort"   : 不生成展开表;CLI 无 catch_unwind(grep 已确认),panic 仍打印信息后 abort
+[profile.release]
+strip = "symbols"
+lto = true
+codegen-units = 1
+opt-level = "z"
+panic = "abort"

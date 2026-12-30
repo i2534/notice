@@ -1,0 +1,267 @@
+# Notice Server 配置文件
+# 优先级: 环境变量 > 配置文件 > 默认值
+#
+# 配置文件路径指定方式:
+#   命令行: ./notice-server -c /path/to/config.yaml
+#   环境变量: CONFIG_PATH=/path/to/config.yaml
+
+# HTTP 服务配置
+http:
+  # HTTP 端口
+  # 环境变量: HTTP_PORT
+  port: "9090"
+
+  # 请求体最大字节数（防 DoS），0 表示默认 512KB
+  # 环境变量: HTTP_MAX_REQUEST_BODY_BYTES
+  max_request_body_bytes: 0
+
+# MQTT Broker 配置
+mqtt:
+  # TCP 端口（内网使用）
+  # 环境变量: MQTT_TCP_PORT
+  tcp_port: "9091"
+
+  # WebSocket 端口（Web 客户端使用）
+  # 环境变量: MQTT_WS_PORT
+  ws_port: "9092"
+
+  # 默认消息主题
+  # 环境变量: MQTT_TOPIC
+  topic: "notice"
+
+  # 会话过期时间（秒）：断联超过此时长的客户端会话会被自动清除（内存与持久化存储）
+  # 用于离线消息保留上限；设为 0 则不断开即清除（不保留离线会话）
+  # 环境变量: MQTT_SESSION_EXPIRY
+  session_expiry: 86400
+
+  # 消息过期时间（秒）
+  # 环境变量: MQTT_MESSAGE_EXPIRY
+  message_expiry: 86400
+
+  # ----- MQTT 授权（ACL）-----
+  # 条目是「字面命名空间前缀」（如 notice、$notice），不是 MQTT filter：
+  # 支持 notice 与 notice/<x>，不支持 notice/# 或 notice/+；含通配符的条目会被忽略并告警。
+  acl:
+    # 允许发布的命名空间前缀；留空则默认 <mqtt.topic> 与 $notice（例: ["notice", "$notice"]）
+    # 环境变量: MQTT_ACL_PUBLISH_ALLOW（逗号分隔）
+    publish_allow: []
+
+    # 允许订阅的命名空间前缀；留空则默认 <mqtt.topic> 与 $notice
+    # 环境变量: MQTT_ACL_SUBSCRIBE_ALLOW（逗号分隔）
+    subscribe_allow: []
+
+    # 拒绝的命名空间前缀，优先级高于 allow；留空则默认 $SYS
+    # 环境变量: MQTT_ACL_DENY（逗号分隔）
+    deny: []
+
+    # 是否真正拦截 ACL 违规；false = 只记录告警并放行（观察模式，保持现网行为）
+    # 环境变量: MQTT_ACL_ENFORCE
+    enforce: false
+
+# 认证配置
+auth:
+  # 访问令牌，留空则自动生成
+  # 环境变量: AUTH_TOKEN
+  token: "notice123"
+
+  # 是否允许通过查询参数 ?token=<token> 认证；false 则仅接受 Authorization / X-Auth-Token 头
+  # 环境变量: AUTH_ALLOW_QUERY_TOKEN
+  allow_query_token: true
+
+# 限流配置（同时作用于 Webhook 与 MQTT 认证失败）
+rate_limit:
+  # 每 IP 最大失败次数，超过则封禁该 IP
+  # 环境变量: RATE_LIMIT_MAX_FAILURES
+  max_failures: 10
+
+  # 封禁时间（秒），默认 15 分钟
+  # 环境变量: RATE_LIMIT_BLOCK_TIME
+  block_time: 900
+
+  # 统计窗口（秒），默认 5 分钟
+  # 环境变量: RATE_LIMIT_WINDOW_TIME
+  window_time: 300
+
+  # ----- 防「换 IP 暴力破解」：以下为可选，设为 0 表示关闭 -----
+  # 每分钟全局认证失败次数上限，超过则短时拒绝所有认证（任一 IP 均 429/连接拒）
+  # 环境变量: RATE_LIMIT_GLOBAL_MAX_PER_MINUTE
+  global_max_per_minute: 60
+
+  # 全局触发封禁后的冷却时间（秒）
+  # 环境变量: RATE_LIMIT_GLOBAL_BLOCK_TIME
+  global_block_time: 300
+
+  # 同一错误 token 被尝试的最大次数（多 IP 累计），超过则临时封禁该凭证
+  # 环境变量: RATE_LIMIT_CREDENTIAL_MAX_FAILURES
+  credential_max_failures: 20  # 默认开启（0 关闭）
+
+  # ----- 受信反向代理（仅影响限流所取到的客户端 IP）-----
+  # enabled=true 且请求 socket 对端 IP 命中 cidrs 时，才按 XFF 解析真实 IP（右→左跳过受信代理）。
+  # enabled=false（默认）时只取 socket 对端 RemoteAddr，不采信 X-Forwarded-For /
+  # X-Real-IP（任意客户端可伪造）。仅在受信代理之后部署时置 enabled=true 并配置 cidrs。
+  # 生产部署必须显式置 enabled=true 并配置 cidrs（或在入口剥离 XFF）。详见 spec §11 R9。
+  trust_proxy:
+    # 环境变量: RATE_LIMIT_TRUST_PROXY_ENABLED
+    enabled: false
+
+    # 受信代理 CIDR 列表（例: ["10.0.0.0/8", "127.0.0.1/32"]）
+    # 环境变量: RATE_LIMIT_TRUST_PROXY_CIDRS（逗号分隔）
+    cidrs: []
+
+# 日志配置
+log:
+  # 控制台日志级别: debug, info, warn, error, off
+  # 环境变量: LOG_CONSOLE_LEVEL
+  console_level: "info"
+
+  # 文件日志级别: debug, info, warn, error, off
+  # 环境变量: LOG_FILE_LEVEL
+  file_level: "debug"
+
+  # 日志文件路径，为空则不写入文件
+  # 环境变量: LOG_FILE_PATH
+  file_path: "logs/server.log"
+
+  # 控制台是否美化输出
+  # 环境变量: LOG_PRETTY
+  pretty: true
+
+  # 日志轮转天数，0 表示不轮转
+  # 环境变量: LOG_ROTATE_DAYS
+  rotate_days: 1
+
+  # 保留日志文件数量，0 表示不限制
+  # 环境变量: LOG_MAX_FILES
+  max_files: 7
+
+# 持久化存储配置
+storage:
+  # 是否启用持久化存储（会话、订阅、离线消息）
+  # 启用后服务器重启不会丢失数据
+  # 环境变量: STORAGE_ENABLED
+  enabled: true
+
+  # 数据存储路径
+  # 环境变量: STORAGE_PATH
+  path: "data"
+
+  # Badger 内存（消息历史 + MQTT 持久化共用同一套参数，适合 ~2GB RAM VPS）
+  # 0 表示使用代码内低内存默认值（当前默认 12 / 24 / 2）
+  # 环境变量: STORAGE_BADGER_MEMTABLE_MB, STORAGE_BADGER_BLOCK_CACHE_MB, STORAGE_BADGER_NUM_MEMTABLES
+  badger_memtable_mb: 12
+  badger_block_cache_mb: 24
+  badger_num_memtables: 2
+
+  # 单 token 消息历史上限;超过后最旧消息压缩归档到 <path>/store/<x>/<hash>/archive/。0=不限制
+  # 环境变量: STORAGE_MESSAGE_MAX_PER_TOKEN
+  message_max_per_token: 10000
+
+  # 是否启用超限归档(false 则历史无上限增长)
+  # 环境变量: STORAGE_ARCHIVE_ENABLED
+  archive_enabled: true
+
+# 统一资源出入口(图片/多媒体合并)
+resource:
+  # 是否启用统一资源出入口(false 则相关端点返回 404)
+  # 环境变量: RESOURCE_ENABLED
+  enabled: true
+
+  # 资源存储子目录名(相对 storage.path)
+  # 环境变量: RESOURCE_FOLDER
+  folder: "resources"
+
+  # 签名访问窗口长度(秒)
+  # 环境变量: RESOURCE_URL_EXPIRY_SECONDS
+  url_expiry_seconds: 604800
+
+  # 窗口剩余低于此值时推进;0 = 取 url_expiry_seconds 的一半;必须严格小于 url_expiry_seconds
+  # 环境变量: RESOURCE_ACCESS_WINDOW_ADVANCE_SECONDS
+  access_window_advance_seconds: 302400
+
+  # 无引用资源的兜底租约(秒),必须 >= url_expiry_seconds
+  # 环境变量: RESOURCE_ORPHAN_LEASE_SECONDS
+  orphan_lease_seconds: 604800
+
+  # 归档弱引用宽限期(秒),默认 90 天
+  # 环境变量: RESOURCE_WEAK_REF_GRACE_SECONDS
+  weak_ref_grace_seconds: 7776000
+
+  # 独立签名密钥(32 字节随机,base64url);留空则回落 SHA256(AUTH_TOKEN)[:16]
+  # 已与 auth.token 解耦:轮换 AUTH_TOKEN 不再让在途签名 URL 失效
+  # 环境变量: RESOURCE_SIGN_SECRET
+  sign_secret: "jhz-P-dpBDNllbHvm3VFuxP0Bh5jjnpxW3oMx2NXK2U"
+
+  # 轮换期旧密钥,保留时长须 >= url_expiry_seconds
+  # 环境变量: RESOURCE_PREVIOUS_SIGN_SECRET
+  previous_sign_secret: ""
+
+  # 单请求(多文件)总最大字节数
+  # 环境变量: RESOURCE_MAX_UPLOAD_TOTAL_BYTES
+  max_upload_total_bytes: 20971520
+
+  # 单请求最多文件数
+  # 环境变量: RESOURCE_MAX_FILES_PER_REQUEST
+  max_files_per_request: 20
+
+  # 资源总占用配额(字节);0 = 不限
+  # 环境变量: RESOURCE_QUOTA_BYTES
+  quota_bytes: 0
+
+  # 单 token 资源占用配额(字节);0 = 不限
+  # 环境变量: RESOURCE_QUOTA_BYTES_PER_TOKEN
+  quota_bytes_per_token: 0
+
+  # 资源响应 Cache-Control: max-age(秒)
+  # 环境变量: RESOURCE_CACHE_MAX_AGE_SECONDS
+  cache_max_age_seconds: 3600
+
+  # GC 任务执行间隔(秒)
+  # 环境变量: RESOURCE_GC_INTERVAL_SECONDS
+  gc_interval_seconds: 3600
+
+  # 对账任务执行间隔(秒)
+  # 环境变量: RESOURCE_RECONCILE_INTERVAL_SECONDS
+  reconcile_interval_seconds: 21600
+
+  # 对账孤儿删除守卫:候选占比超过该比例(或索引为空)时只报告不删除
+  # 环境变量: RESOURCE_RECONCILE_ORPHAN_RATIO_LIMIT
+  reconcile_orphan_ratio_limit: 0.05
+
+  # 对账仅报告、不删除
+  # 环境变量: RESOURCE_RECONCILE_DRY_RUN
+  reconcile_dry_run: false
+
+  # 资源索引 Badger 独立小档(内存 MB;0 = 代码内默认 4 / 8 / 2)
+  # 环境变量: RESOURCE_BADGER_MEMTABLE_MB, RESOURCE_BADGER_BLOCK_CACHE_MB, RESOURCE_BADGER_NUM_MEMTABLES
+  badger_memtable_mb: 4
+  badger_block_cache_mb: 8
+  badger_num_memtables: 2
+
+  # 每个 kind 的扩展名白名单与单文件上限(不支持环境变量覆盖)
+  allowed_kinds:
+    image:
+      max_bytes: 5242880
+      extensions: [".jpg", ".jpeg", ".png", ".gif", ".webp"]
+    audio:
+      max_bytes: 10485760
+      extensions: [".m4a", ".mp3", ".webm", ".ogg", ".wav"]
+
+# 消息配置
+message:
+  # 标题最大长度（字符，rune）；0 表示不限制，>0 时超出直接返回 400（不再截断）
+  # 环境变量: MESSAGE_MAX_TITLE_LENGTH
+  max_title_length: 50
+
+  # 内容最大长度（字符，rune）；0 表示不限制，>0 时超出直接返回 400（不再截断）
+  # 环境变量: MESSAGE_MAX_CONTENT_LENGTH
+  max_content_length: 0
+
+# 可观测性配置（Prometheus /metrics）
+observability:
+  # 是否启用 /metrics 指标端点
+  # 环境变量: OBSERVABILITY_METRICS_ENABLED
+  metrics_enabled: true
+
+  # /metrics 是否要求 Bearer Token 认证（复用 auth.token）
+  # 环境变量: OBSERVABILITY_METRICS_REQUIRE_TOKEN
+  metrics_require_token: true

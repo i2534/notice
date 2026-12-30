@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- V7 全局视觉刻度(对照 mockup-b 设计稿):
+     布局内 padding/margin/textSize 一律引用本文件, 消除内联碎值;
+     圆角 drawable 中 14dp→radius_md / 8dp→radius_sm(值不变, 仅去内联化)。 -->
+<resources>
+    <!-- 间距刻度 -->
+    <dimen name="spacing_none">0dp</dimen>
+    <dimen name="spacing_2xs">4dp</dimen>
+    <dimen name="spacing_xxs">6dp</dimen>
+    <dimen name="spacing_xs">8dp</dimen>
+    <dimen name="spacing_s">12dp</dimen>
+    <dimen name="spacing_m">16dp</dimen>
+    <dimen name="spacing_l">20dp</dimen>
+    <dimen name="spacing_xl">24dp</dimen>
+
+    <!-- 字号刻度 -->
+    <dimen name="text_xs">11sp</dimen>
+    <dimen name="text_s">12sp</dimen>
+    <dimen name="text_m">14sp</dimen>
+    <dimen name="text_l">16sp</dimen>
+    <dimen name="text_xl">18sp</dimen>
+
+    <!-- 圆角刻度 -->
+    <dimen name="radius_md">14dp</dimen>
+    <dimen name="radius_sm">8dp</dimen>
+
+    <!-- G9a 设计稿对齐刻度(对照 mockup-b.html 的 CSS 选择器) -->
+    <dimen name="msg_card_vgap">5dp</dimen>        <!-- .flist gap:10px => 上下各 5dp -->
+    <dimen name="msg_card_vpad">10dp</dimen>       <!-- .msgf padding:10px 12px -->
+    <dimen name="msg_card_body_gap">6dp</dimen>    <!-- .msgf .md margin-top:6px -->
+    <dimen name="msg_card_fade_h">38dp</dimen>     <!-- .md .fade height:38px -->
+    <!-- R1 折叠遮罩的"覆盖量":遮罩压在正文最后 36dp 上(item_message.xml 里那个 -36dp 字面量同值,
+         由 CollapseFadeTest#cardAndBubbleUseTheSameFadeGeometry 机器校验两者相等)。 -->
+    <dimen name="msg_card_fade_overlap">36dp</dimen>
+    <dimen name="msg_badge_text">10sp</dimen>      <!-- .msgf .badge font-size:10px -->
+    <dimen name="bubble_vgap">5dp</dimen>          <!-- .dlist gap:10px => 上下各 5dp -->
+    <dimen name="bubble_meta_text">10sp</dimen>    <!-- .msg .mmeta font-size:10px -->
+    <dimen name="text_conv_topic">15sp</dimen>     <!-- .conv .cname / .dhead .dt -->
+    <dimen name="text_conv_summary">12.5sp</dimen> <!-- .conv .csum -->
+    <!-- 列表/详情列表容器上下内边距: 设计稿 .flist 12/10px、.dlist 12/10px、.clist 6px;
+         条目自带 5dp 外边距, 统一取 6dp(净 11dp) 与设计稿差 <=2dp, 落在本计划声明的容差内 -->
+    <dimen name="list_edge">6dp</dimen>
+
+    <!-- U7 发送栏展开/收起:右下圆钮 + 顶部「收起」chevron(布局不得写字面尺寸,一律引用本组 token)。
+         2026-09-25 K90 实测:原 36x4dp 圆角 pill 会被误读为「可上下拖动」⇒ 换成向下的收起箭头(非拖动交互)。 -->
+    <dimen name="composer_fab">50dp</dimen>             <!-- 收起态圆钮直径 -->
+    <dimen name="composer_fab_icon">22dp</dimen>        <!-- 圆钮内气泡矢量图标尺寸 -->
+    <dimen name="composer_chevron">18dp</dimen>         <!-- 收起标记(ic_ms_expand_more)图标尺寸 -->
+    <dimen name="composer_grabber_touch_h">32dp</dimen> <!-- 收起标记点按区高度(spec §3 U7:不小于 32dp) -->
+
+    <!-- 连接状态芯片(主界面顶栏 connChip 与会话详情 detailConnChip 同构) -->
+    <dimen name="conn_dot">7dp</dimen> <!-- 连接状态圆点直径 -->
+
+    <!-- 多选工具条的按钮触控区(评审 M-4):与消息详情「复制」同款 36dp
+         (fragment_message_detail.xml 的 detailMimeCopy minHeight);48dp 无障碍指南尚未满足。 -->
+    <dimen name="selection_action_min_h">36dp</dimen>
+
+    <!-- U4「关于」页:新增尺寸一律走 token(Ruling N),布局内不写字面量 -->
+    <dimen name="hairline">1dp</dimen>       <!-- 顶栏下方分隔线 -->
+    <dimen name="about_logo">48dp</dimen>    <!-- 版头蝉形 Logo -->
+</resources>

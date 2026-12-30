@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 日志条目:时间 | 级别单字母(按级别着色) | 「tag: 正文」;等宽字体对齐, 多行日志在同一卡片内换行 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:background="@drawable/bg_msg_card"
+    android:layout_marginTop="@dimen/msg_card_vgap"
+    android:layout_marginBottom="@dimen/msg_card_vgap"
+    android:padding="@dimen/msg_card_vpad">
+
+  <TextView
+      android:id="@+id/logTime"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:fontFamily="monospace"
+      android:text=""
+      android:textColor="@color/textSecondary"
+      android:textSize="@dimen/text_xs"/>
+
+  <TextView
+      android:id="@+id/logLevel"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginStart="@dimen/spacing_xs"
+      android:fontFamily="monospace"
+      android:text=""
+      android:textSize="@dimen/text_xs"
+      android:textStyle="bold"/>
+
+  <TextView
+      android:id="@+id/logMessage"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_weight="1"
+      android:layout_marginStart="@dimen/spacing_xs"
+      android:fontFamily="monospace"
+      android:text=""
+      android:textColor="@color/onSurface"
+      android:textSize="@dimen/text_s"/>
+</LinearLayout>
