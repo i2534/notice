@@ -1,5 +1,7 @@
 package com.notice.android.ui
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.view.ViewTreeObserver
@@ -31,6 +33,11 @@ class AboutActivity : AppCompatActivity() {
             BuildConfig.VERSION_NAME,
             BuildConfig.VERSION_CODE,
         )
+        findViewById<TextView>(R.id.aboutRepoUrl).setOnClickListener {
+            runCatching {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.about_repo_url))))
+            }
+        }
 
         // 许可全文 = res/raw 里的根 LICENSE(MIT);读不到给明确文案,不留白页。
         findViewById<TextView>(R.id.aboutLicense).text =

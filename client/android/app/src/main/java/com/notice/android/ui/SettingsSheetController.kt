@@ -301,6 +301,7 @@ private lateinit var settingsView: LinearLayout
         aboutAdapter.submit(
             SettingsRows.aboutRows(
                 version = BuildConfig.VERSION_NAME,
+                onRepo = ::openRepoUrl,
                 onLicense = ::openAboutLicense,
                 onThirdParty = ::openAboutThirdParty,
             )
@@ -346,6 +347,13 @@ private lateinit var settingsView: LinearLayout
     /** Task 2:打开「运行日志」查看/分享页(纯应用内入口,manifest exported=false)。 */
     private fun openLogs() {
         activity.startActivity(Intent(activity, com.notice.android.ui.LogsActivity::class.java))
+    }
+
+    /** 打开项目 GitHub 仓库主页。 */
+    private fun openRepoUrl() {
+        runCatching {
+            activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(SettingsRows.REPO_URL)))
+        }
     }
 
     /** U4:打开「关于」页并定位到许可小节。 */

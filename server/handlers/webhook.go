@@ -23,7 +23,7 @@ type Request struct {
 	Topic           string `json:"topic,omitempty"`            // 可选：指定主题
 	Extra           any    `json:"extra,omitempty"`            // 可选：额外数据
 	Client          string `json:"client,omitempty"`           // 可选：发送端标识，如 web / android / cli
-	ContentEncoding string `json:"content_encoding,omitempty"` // 可选：如 gzip+base64，与 MQTT / OpenClaw 约定一致
+	ContentEncoding string `json:"content_encoding,omitempty"` // 可选：如 gzip+base64，与 MQTT 约定一致
 }
 
 // Response Webhook 响应

@@ -880,7 +880,7 @@ checksum = "61807f77802ff30975e01f4f071c8ba10c022052f98b3294119f3e615d13e5be"
 
 [[package]]
 name = "notice-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "assert_cmd",
  "chrono",
@@ -898,7 +898,7 @@ dependencies = [
 
 [[package]]
 name = "notice-mqtt"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "embedded-io-adapters",
  "embedded-io-async",
@@ -921,7 +921,7 @@ dependencies = [
 
 [[package]]
 name = "notice-protocol"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "base64 0.23.1",
  "chrono",

@@ -268,6 +268,21 @@ class SettingsRowsTest {
         }
     }
 
+    @Test
+    fun aboutRowsIncludeClickableRepoUrl() {
+        var repoClicked = false
+        val rows = SettingsRows.aboutRows(
+            version = "1.1.5",
+            onRepo = { repoClicked = true },
+            onLicense = {},
+            onThirdParty = {},
+        )
+        val repoRow = rows.filterIsInstance<SettingsRow.Action>().find { it.title == "项目仓库" }
+        assertEquals("https://github.com/i2534/notice", repoRow?.subtitle)
+        repoRow?.onClick?.invoke()
+        assertTrue("点击项目仓库行应触发回调", repoClicked)
+    }
+
     /** 造一条"回前台窗口内补回"的消息:走生产 injectIncomingForTest + 主线程 idle 让收集器跑。 */
     private fun driveOneBacklogMessage(repo: NoticeRepository, id: String, content: String) {
         repo.setForeground(false)

@@ -194,15 +194,20 @@ object SettingsRows {
         SettingsRow.Action("运行日志", "查看/按日期筛选/复制/分享最近日志(已脱敏,不含 token 明文)", onLogs, icon = R.drawable.ic_ms_description),
     )
 
-    /** 关于分组(spec §3 U4):版本行 + 开源许可 / 第三方组件两个行式入口。
+    /** 项目仓库地址(设置页「关于」分组与「关于」详情页共用)。 */
+    const val REPO_URL = "https://github.com/i2534/notice"
+
+    /** 关于分组(spec §3 U4):版本行 + 项目仓库 / 开源许可 / 第三方组件三个行式入口。
      *  组标题由 SettingsRow.Header 承担(设置页里该组不再叠 sectionTitle,避免「关于」出现两次)。 */
     fun aboutRows(
         version: String,
+        onRepo: () -> Unit,
         onLicense: () -> Unit,
         onThirdParty: () -> Unit,
     ): List<SettingsRow> = listOf(
         SettingsRow.Header("关于"),
         SettingsRow.Info("知了 " + version + "(versionCode " + BuildConfig.VERSION_CODE + ")"),
+        SettingsRow.Action("项目仓库", REPO_URL, onRepo, icon = R.drawable.ic_ms_public),
         SettingsRow.Action("开源许可", "MIT License 全文", onLicense, icon = R.drawable.ic_ms_description),
         SettingsRow.Action("第三方组件", "构建期生成的依赖与许可清单", onThirdParty, icon = R.drawable.ic_ms_view_list),
     )

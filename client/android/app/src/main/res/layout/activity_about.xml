@@ -106,6 +106,15 @@
               android:layout_marginTop="@dimen/spacing_2xs"
               android:textColor="@color/textSecondary"
               android:textSize="@dimen/text_s"/>
+
+          <TextView
+              android:id="@+id/aboutRepoUrl"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_marginTop="@dimen/spacing_2xs"
+              android:text="@string/about_repo_url"
+              android:textColor="@color/colorPrimary"
+              android:textSize="@dimen/text_s"/>
         </LinearLayout>
       </LinearLayout>
 

@@ -875,7 +875,7 @@ dependencies = [
 
 [[package]]
 name = "notice-ffi"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "notice-mqtt",
  "notice-protocol",
@@ -886,7 +886,7 @@ dependencies = [
 
 [[package]]
 name = "notice-mqtt"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "embedded-io-adapters",
  "embedded-io-async",
@@ -911,7 +911,7 @@ dependencies = [
 
 [[package]]
 name = "notice-protocol"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "base64",
  "chrono",
